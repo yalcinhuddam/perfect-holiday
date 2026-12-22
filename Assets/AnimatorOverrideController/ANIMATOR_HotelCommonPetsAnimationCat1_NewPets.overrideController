@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ANIMATOR_HotelCommonPetsAnimationCat1_NewPets
+  m_Controller: {fileID: 9100000, guid: 2fd7c9ef0c5e79a4e9ee853b0e7f6163, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 6b93e1172bb46fd45bab82e6f0b893a2, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: b2c699a1276667a4793acea039beecaa, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 07b0b54bdbf44f54abd866079969ae26, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 34c870c95fe76004983d1bda23088149, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: ad1c690402c06b34da1b016c31b00a15, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 8d0f727204a0fcf4a989961e62643394, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 8480529c2d5fcaa48b99865a59a3342e, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 467737930699e8c4f842151aebca5838, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 1770a3167d6c4a94e8ee3ee4be492047, type: 2}
+    m_OverrideClip: {fileID: 0}

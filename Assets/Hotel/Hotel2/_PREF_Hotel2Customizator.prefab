@@ -1,0 +1,818 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: _PREF_Hotel2Customizator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 212958411, guid: 3887e2261eb5d2eb5cf4d734b33b539f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  custom: []
+  customizationSetByLevel:
+  - designIcon:
+      m_AssetGUID: 43de13ef5482f4f01bcf6befebe3774c
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon1
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 20a554ac92652c24d8661e1f50fb923b, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 55a5d669f17dc1443a5307da250d795f, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 9178bf12d7bbb334183889d66fb811c4, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: c97509d3325f33c4fa19f4bad9f122f9, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: 2f2ebec7a7f4042c3bc45bcd62d13788
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon2
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 2cc0f451128617b40848094c11217261, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: bb5f17449e956a4479043a91a13e0c99, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 75ffd11f463b78948bdc390bae6d2b2f, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 65ffbcccb5f4bb946ad4f235ca0e5599, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: 4aec37f1d86ae4e47bbcd7f1304fc2ce
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon3
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: e05239172dcc6f64a9654d002448be22, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 78165a1e73a4c704cbcaad079af0bbe2, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 9c5f2b18521af044dad6124dbd180c19, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 292f09235fae76946ab2b74aab4cb2b2, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: a60ffd0639c714497be319968c96135a
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon4
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: c3c84b08993535d4aa109d135844764a, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: cfef69c85c52923438425bf2d6583304, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 924f8c4bfd936d14b92199f2d312a238, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: ec9ab2b1c802e93419134b6d0626e04a, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: c4aa7ff0a71454d36998f8c87adab283
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon5
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: b6112d037242851488012b772d962942, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 20740a1d21ccc474f88e7b28f35d00e2, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: e643512526aff1947940a60a7cc1d908, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 737207cb89d896648af8cb68ed26e394, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: 9d8ee3d051d1a4872ac8e8a4b744218a
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon6
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 3b32e138e1963f04a8927f478bc12d84, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: a0678b09cead36f4d892830f76eec38c, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: c4f190ab03a18a7459b08457c8d73b7b, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 6686a874f503aff4d9b4395d9c0040b4, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: c67d779e4466b42feb82c3e9a5496da0
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon7
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 1ed450957b4a9a0499d6ea96bac46803, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 2a59332e133c8b7498e482d147e0f2be, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: af99134d403667346bdaecf93a1fe72c, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 90a17d64643348f488f2d9625bc0964e, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: c67d779e4466b42feb82c3e9a5496da0
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon7
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 1ed450957b4a9a0499d6ea96bac46803, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 2a59332e133c8b7498e482d147e0f2be, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: af99134d403667346bdaecf93a1fe72c, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 90a17d64643348f488f2d9625bc0964e, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: c67d779e4466b42feb82c3e9a5496da0
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon7
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 1ed450957b4a9a0499d6ea96bac46803, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 2a59332e133c8b7498e482d147e0f2be, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: af99134d403667346bdaecf93a1fe72c, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 90a17d64643348f488f2d9625bc0964e, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+  - designIcon:
+      m_AssetGUID: c67d779e4466b42feb82c3e9a5496da0
+      m_SubObjectName: ResultWallpaperHotel2LevelIcon7
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    items:
+    - type: 1
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 1ed450957b4a9a0499d6ea96bac46803, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 23508741129973e4cb0aeb020c735f21, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 4
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 2a59332e133c8b7498e482d147e0f2be, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: c037b877cf2194a47acbebb7ffeff01d, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 5
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: fdbb0da94b56965419cda9ff87f9ea56, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: 36cd31722cf2c4f42a0df336d136ef34, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 6
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 0864a1ae491909d4bbd5e77cf7e14333, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 7
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: af99134d403667346bdaecf93a1fe72c, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: b038376a88e137a40a646819fcd0e7c2, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}
+    - type: 8
+      id: 0
+      cost:
+        Price: []
+        TransferItems: []
+      activeSprite: {fileID: 0}
+      deactiveSprite: {fileID: 0}
+      texture: {fileID: 2800000, guid: 90a17d64643348f488f2d9625bc0964e, type: 3}
+      texture2: {fileID: 0}
+      material: {fileID: 2100000, guid: dce4d4ccfa0dfc24183b6757732bc4fe, type: 2}
+      material2: {fileID: 0}
+      mesh: {fileID: 0}

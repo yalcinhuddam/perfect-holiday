@@ -1,0 +1,98 @@
+{
+  "stages": [
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 3
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 6
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 8
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 10
+    }
+  ],
+  "quests": [
+    {
+      "source": "RecieveGuests_50",
+      "counter": "guests",
+      "goal": 1,
+      "tokens": 4
+    },
+    {
+      "source": "CleanRoom_5",
+      "counter": "clean",
+      "goal": 5,
+      "tokens": 1
+    },
+    {
+      "source": "CleanRoom_10",
+      "counter": "clean",
+      "goal": 10,
+      "tokens": 2
+    },
+    {
+      "source": "CleanRoom_25",
+      "counter": "clean",
+      "goal": 20,
+      "tokens": 4
+    },
+    {
+      "source": "UnlockRoom_3",
+      "counter": "rooms",
+      "goal": 7,
+      "tokens": 4
+    },
+    {
+      "source": "UnlockRoom_15",
+      "counter": "rooms",
+      "goal": 15,
+      "tokens": 5
+    },
+    {
+      "source": "UpgradeRoom_5",
+      "counter": "renovate",
+      "goal": 10,
+      "tokens": 2
+    },
+    {
+      "source": "UpgradeRoom_20",
+      "counter": "renovate",
+      "goal": 20,
+      "tokens": 5
+    },
+    {
+      "source": "UnlockCleaner_1",
+      "counter": "cleaner",
+      "goal": 1,
+      "tokens": 1
+    },
+    {
+      "source": "UpgradeCleaner_1",
+      "counter": "training",
+      "goal": 1,
+      "tokens": 1
+    },
+    {
+      "source": "UpgradeSupplier_1",
+      "counter": "supplier",
+      "goal": 1,
+      "tokens": 1
+    },
+    {
+      "source": "BuildHotel_1_1",
+      "counter": "finish",
+      "goal": 1,
+      "tokens": 10
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "Rewards": [
+    {
+      "ProductId": "hotelmaster_pgr_skin_monster",
+      "Repeatable": false,
+      "Grants": [
+        {
+          "Id": "PlayerSkinMonster",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "ProductId": "hotelmaster_pgr_guest_silver",
+      "Repeatable": false,
+      "Grants": [
+        {
+          "Id": "GuestTokenSilver",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "ProductId": "hotelmaster_pgr_gems",
+      "Repeatable": true,
+      "Grants": [
+        {
+          "Id": "Gem",
+          "Amount": 30
+        }
+      ]
+    }
+  ]
+}

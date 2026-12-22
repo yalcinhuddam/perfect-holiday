@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ANIMATOR_HotelCommonCharactersPlayerSkinRedManager
+  m_Controller: {fileID: 9100000, guid: 1e1c758a53415d94a9b5d87c72241c73, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 785843a23d56d81499834c8f3774c28a, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 05f0872f3dd826143a334059ffdfee6b, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 9b0906a9cd8d3ad4aba93a202f266a47, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 2483b19de6a07dd4db8d2746b253060c, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 1aaaa082f1023244eadc451d89234c52, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: df900968f003b8943bc85c5f74ac5d81, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e26fd70d25e992a4ca4c03cb46598550, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e37b58bf05557974fa48ec9072c3d28a, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 2ae859e693ff7d64cb87fe0ca9f3e3c2, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 9886d5758e81fbe4a9735aafb35e0130, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: fcfce651f9d1e4d4aba418ec55b68eb1, type: 2}
+    m_OverrideClip: {fileID: 0}

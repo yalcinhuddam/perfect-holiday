@@ -1,0 +1,2857 @@
+{
+  "prices": [
+    {
+      "id": "zone_1.room_02",
+      "rank": 0,
+      "cash": 30,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_02",
+      "rank": 1,
+      "cash": 140,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_02",
+      "rank": 2,
+      "cash": 280,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_04",
+      "rank": 0,
+      "cash": 50,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_04",
+      "rank": 1,
+      "cash": 150,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_04",
+      "rank": 2,
+      "cash": 290,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.cleaner",
+      "rank": 0,
+      "cash": 80,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.cleaner",
+      "rank": 1,
+      "cash": 140,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.cleaner",
+      "rank": 2,
+      "cash": 190,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.cleaner",
+      "rank": 3,
+      "cash": 900,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.toilet",
+      "rank": 0,
+      "cash": 90,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_01",
+      "rank": 1,
+      "cash": 110,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_1.room_01",
+      "rank": 2,
+      "cash": 280,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "lobby.reception",
+      "rank": 0,
+      "cash": 140,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "lobby.reception",
+      "rank": 1,
+      "cash": 520,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "lobby.reception",
+      "rank": 2,
+      "cash": 1580,
+      "material": "candy",
+      "count": 10
+    },
+    {
+      "id": "zone_2",
+      "rank": 0,
+      "cash": 350,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_01",
+      "rank": 0,
+      "cash": 380,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_01",
+      "rank": 1,
+      "cash": 500,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_01",
+      "rank": 2,
+      "cash": 750,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.cleaner",
+      "rank": 0,
+      "cash": 450,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.cleaner",
+      "rank": 1,
+      "cash": 440,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.cleaner",
+      "rank": 2,
+      "cash": 610,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.cleaner",
+      "rank": 3,
+      "cash": 1180,
+      "material": "candy",
+      "count": 5
+    },
+    {
+      "id": "zone_2.room_02",
+      "rank": 0,
+      "cash": 420,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_02",
+      "rank": 1,
+      "cash": 590,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_02",
+      "rank": 2,
+      "cash": 860,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.toilet",
+      "rank": 0,
+      "cash": 440,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_03",
+      "rank": 0,
+      "cash": 420,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_03",
+      "rank": 1,
+      "cash": 680,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_2.room_03",
+      "rank": 2,
+      "cash": 980,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "supplier",
+      "rank": 0,
+      "cash": 780,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "supplier",
+      "rank": 1,
+      "cash": 970,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "supplier",
+      "rank": 2,
+      "cash": 1150,
+      "material": "candy",
+      "count": 5
+    },
+    {
+      "id": "supplier",
+      "rank": 3,
+      "cash": 1350,
+      "material": "candy",
+      "count": 8
+    },
+    {
+      "id": "supplier",
+      "rank": 4,
+      "cash": 3310,
+      "material": "candy",
+      "count": 11
+    },
+    {
+      "id": "zone_3",
+      "rank": 0,
+      "cash": 1030,
+      "material": "toiletpaper",
+      "count": 4
+    },
+    {
+      "id": "zone_3.room_03",
+      "rank": 0,
+      "cash": 960,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_03",
+      "rank": 1,
+      "cash": 1050,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_03",
+      "rank": 2,
+      "cash": 1410,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.cleaner",
+      "rank": 0,
+      "cash": 990,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.cleaner",
+      "rank": 1,
+      "cash": 860,
+      "material": "candy",
+      "count": 3
+    },
+    {
+      "id": "zone_3.cleaner",
+      "rank": 2,
+      "cash": 1050,
+      "material": "candy",
+      "count": 5
+    },
+    {
+      "id": "zone_3.cleaner",
+      "rank": 3,
+      "cash": 1860,
+      "material": "candy",
+      "count": 15
+    },
+    {
+      "id": "zone_3.room_02",
+      "rank": 0,
+      "cash": 950,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_02",
+      "rank": 1,
+      "cash": 1160,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_02",
+      "rank": 2,
+      "cash": 1580,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.toilet",
+      "rank": 0,
+      "cash": 980,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_04",
+      "rank": 0,
+      "cash": 940,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_04",
+      "rank": 1,
+      "cash": 1280,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_3.room_04",
+      "rank": 2,
+      "cash": 1680,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "parking",
+      "rank": 0,
+      "cash": 1190,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4",
+      "rank": 0,
+      "cash": 1760,
+      "material": "toiletpaper",
+      "count": 4
+    },
+    {
+      "id": "zone_4.room_01",
+      "rank": 0,
+      "cash": 1680,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_01",
+      "rank": 1,
+      "cash": 1790,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_01",
+      "rank": 2,
+      "cash": 2230,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.cleaner",
+      "rank": 0,
+      "cash": 1380,
+      "material": "candy",
+      "count": 3
+    },
+    {
+      "id": "zone_4.cleaner",
+      "rank": 1,
+      "cash": 1460,
+      "material": "candy",
+      "count": 8
+    },
+    {
+      "id": "zone_4.cleaner",
+      "rank": 2,
+      "cash": 1700,
+      "material": "candy",
+      "count": 13
+    },
+    {
+      "id": "zone_4.cleaner",
+      "rank": 3,
+      "cash": 2630,
+      "material": "candy",
+      "count": 18
+    },
+    {
+      "id": "zone_4.room_02",
+      "rank": 0,
+      "cash": 1660,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_02",
+      "rank": 1,
+      "cash": 1930,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_02",
+      "rank": 2,
+      "cash": 2450,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.toilet",
+      "rank": 0,
+      "cash": 1700,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_03",
+      "rank": 0,
+      "cash": 1650,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_03",
+      "rank": 1,
+      "cash": 2080,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_4.room_03",
+      "rank": 2,
+      "cash": 2570,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "parker",
+      "rank": 0,
+      "cash": 1820,
+      "material": "candy",
+      "count": 15
+    },
+    {
+      "id": "zone_5",
+      "rank": 0,
+      "cash": 2620,
+      "material": "toiletpaper",
+      "count": 7
+    },
+    {
+      "id": "zone_5.room_01",
+      "rank": 0,
+      "cash": 2540,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_01",
+      "rank": 1,
+      "cash": 2680,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_01",
+      "rank": 2,
+      "cash": 3040,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.cleaner",
+      "rank": 0,
+      "cash": 2070,
+      "material": "candy",
+      "count": 3
+    },
+    {
+      "id": "zone_5.cleaner",
+      "rank": 1,
+      "cash": 2050,
+      "material": "candy",
+      "count": 11
+    },
+    {
+      "id": "zone_5.cleaner",
+      "rank": 2,
+      "cash": 2480,
+      "material": "candy",
+      "count": 16
+    },
+    {
+      "id": "zone_5.cleaner",
+      "rank": 3,
+      "cash": 3540,
+      "material": "candy",
+      "count": 21
+    },
+    {
+      "id": "zone_5.room_02",
+      "rank": 0,
+      "cash": 2520,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_02",
+      "rank": 1,
+      "cash": 2800,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_02",
+      "rank": 2,
+      "cash": 3230,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.toilet",
+      "rank": 0,
+      "cash": 2570,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_03",
+      "rank": 0,
+      "cash": 2510,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_03",
+      "rank": 1,
+      "cash": 2920,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_5.room_03",
+      "rank": 2,
+      "cash": 3420,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6",
+      "rank": 0,
+      "cash": 3550,
+      "material": "toiletpaper",
+      "count": 11
+    },
+    {
+      "id": "zone_6.room_01",
+      "rank": 0,
+      "cash": 3470,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_01",
+      "rank": 1,
+      "cash": 3650,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_01",
+      "rank": 2,
+      "cash": 4070,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.cleaner",
+      "rank": 0,
+      "cash": 2820,
+      "material": "candy",
+      "count": 3
+    },
+    {
+      "id": "zone_6.cleaner",
+      "rank": 1,
+      "cash": 2810,
+      "material": "candy",
+      "count": 14
+    },
+    {
+      "id": "zone_6.cleaner",
+      "rank": 2,
+      "cash": 3370,
+      "material": "candy",
+      "count": 19
+    },
+    {
+      "id": "zone_6.cleaner",
+      "rank": 3,
+      "cash": 4300,
+      "material": "candy",
+      "count": 24
+    },
+    {
+      "id": "zone_6.room_03",
+      "rank": 0,
+      "cash": 3460,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_03",
+      "rank": 1,
+      "cash": 3780,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_03",
+      "rank": 2,
+      "cash": 4360,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.toilet",
+      "rank": 0,
+      "cash": 3520,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_04",
+      "rank": 0,
+      "cash": 3450,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_04",
+      "rank": 1,
+      "cash": 3930,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_6.room_04",
+      "rank": 2,
+      "cash": 4590,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7",
+      "rank": 0,
+      "cash": 4660,
+      "material": "toiletpaper",
+      "count": 15
+    },
+    {
+      "id": "zone_7.room_01",
+      "rank": 0,
+      "cash": 4580,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_01",
+      "rank": 1,
+      "cash": 4810,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_01",
+      "rank": 2,
+      "cash": 5300,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.cleaner",
+      "rank": 0,
+      "cash": 3720,
+      "material": "candy",
+      "count": 3
+    },
+    {
+      "id": "zone_7.cleaner",
+      "rank": 1,
+      "cash": 3720,
+      "material": "candy",
+      "count": 17
+    },
+    {
+      "id": "zone_7.cleaner",
+      "rank": 2,
+      "cash": 4510,
+      "material": "candy",
+      "count": 22
+    },
+    {
+      "id": "zone_7.cleaner",
+      "rank": 3,
+      "cash": 4720,
+      "material": "candy",
+      "count": 27
+    },
+    {
+      "id": "zone_7.room_03",
+      "rank": 0,
+      "cash": 4570,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_03",
+      "rank": 1,
+      "cash": 4970,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_03",
+      "rank": 2,
+      "cash": 5550,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.toilet",
+      "rank": 0,
+      "cash": 4650,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_04",
+      "rank": 0,
+      "cash": 4580,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_04",
+      "rank": 1,
+      "cash": 5130,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "zone_7.room_04",
+      "rank": 2,
+      "cash": 5810,
+      "material": "",
+      "count": 0
+    },
+    {
+      "id": "elevator",
+      "rank": 0,
+      "cash": 5990,
+      "material": "",
+      "count": 0
+    }
+  ],
+  "goals": [
+    30,
+    50,
+    85,
+    115,
+    145,
+    180,
+    240
+  ],
+  "money": [
+    600,
+    1600,
+    2700,
+    4000,
+    5400,
+    7000,
+    5400
+  ],
+  "tokens": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "gems": [
+    200,
+    600,
+    1400,
+    3200,
+    9000,
+    20000
+  ],
+  "rent": [
+    10,
+    30,
+    50,
+    40,
+    60
+  ],
+  "tips": [
+    2,
+    6,
+    10,
+    6,
+    10
+  ],
+  "stars": [
+    2,
+    3,
+    5,
+    3,
+    5
+  ],
+  "parking": 20,
+  "wish": [
+    500,
+    3,
+    1,
+    420
+  ],
+  "ads": [
+    {
+      "group": "smart",
+      "place": "ad_interstitial_cars_served",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_clients_served",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_daily_quests",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_day_results",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_gave_all_items",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_inactivity",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_items_max",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_money_stack_cleaned",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_offer_popup_closed",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_player_popup_close",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_resources_pick_up",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_room_cleared",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_room_upgrade",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_settings_close",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_staff_box_cleaned",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_stars_popup",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_up",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_bank_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_boost_capacity",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_booster_personal",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_builder_time_skip",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_daily_marathon",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_daily_quest_claim",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_daily_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_day_results",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_event_instant_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_income_boost",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_instant_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_lottery_ticket",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_map_income_collect",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_booster",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_energy",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_resources",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_multi_offer_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_offline_income",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_premium_upgrade",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_reroll_guest",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_room_upgrade",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_skip_guest_timer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_stars_popup",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_transport_offer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_upgrade",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_vip_customer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_worker_popup_money",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_workers_speed_up",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_zone_resources_unlock",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_multi_res_offer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_minigame_exit",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_minigame_popup_close",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_minigame_resources_transfer",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_add_poison",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_boost_battery",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_boost_unlim_capacity",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_get_trap",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_minigame_more_resources",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_gui_rewarded_Offer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_pet",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_instant_resource_offer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_modular_event_get_new_quest",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_gave_items_special_guest",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_guest_visit_reward",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_guest_served",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_cleaning_squad",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_ad_break",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_trash_runner",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_zone_unlock",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_rocket_offer",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_personal",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_Premium_Loader",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_trash_pile_dropped",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_ghost_chase",
+      "status": "off",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_hw_get_tickets",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_cleaner_floor_vacuum_boost",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_cleaner_floor_drill_boost",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_cleaner_floor_vacuum_full",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_cleaner_floor_vacuum_emptied",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_cleaner_floor_room_cleaned",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_cleaner_floor_corridor_cleaned",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "smart",
+      "place": "ad_interstitial_snowman_chase",
+      "status": "skip",
+      "type": "interstitial"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_christmas_get_tickets",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_christmas_vacuum_charges",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_snowman_hunter",
+      "status": "always",
+      "type": "rewarded"
+    },
+    {
+      "group": "default",
+      "place": "ad_rewarded_candy_instant",
+      "status": "always",
+      "type": "rewarded"
+    }
+  ],
+  "smart": {
+    "force_impression_every": 0,
+    "group": "smart",
+    "skip_after_first_app_start": 180,
+    "skip_after_interstitial": 120,
+    "skip_after_rewarded": 120,
+    "skip_after_start": 120,
+    "skip_period_duration": 0,
+    "skip_period_limit": 0,
+    "smart": 1
+  },
+  "bagDelay": 40,
+  "bagStay": 30,
+  "bagCooldown": 60,
+  "vipDelay": 300,
+  "idle": 20,
+  "steps": [
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 3
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 6
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 8
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 10
+    },
+    {
+      "stat": "Magnet",
+      "gain": 1,
+      "price": 12
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 14
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 16
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 18
+    },
+    {
+      "stat": "TipsIncome",
+      "gain": 1,
+      "price": 20
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 22
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 24
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 26
+    },
+    {
+      "stat": "CleaningSpeed",
+      "gain": 1,
+      "price": 28
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 30
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 32
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 34
+    },
+    {
+      "stat": "CleaningRadius",
+      "gain": 1,
+      "price": 36
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 38
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 40
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 42
+    },
+    {
+      "stat": "Income",
+      "gain": 1,
+      "price": 44
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 46
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 48
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 50
+    },
+    {
+      "stat": "ItemsInHands",
+      "gain": 1,
+      "price": 52
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 54
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 56
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 58
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 61
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 64
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 67
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 70
+    },
+    {
+      "stat": "Magnet",
+      "gain": 1,
+      "price": 73
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 76
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 79
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 82
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 85
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 88
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 91
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 94
+    },
+    {
+      "stat": "TipsIncome",
+      "gain": 1,
+      "price": 97
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 100
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 103
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 106
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 109
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 112
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 115
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 118
+    },
+    {
+      "stat": "CleaningSpeed",
+      "gain": 1,
+      "price": 121
+    },
+    {
+      "stat": "Income",
+      "gain": 2,
+      "price": 124
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 127
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 130
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 133
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 136
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 139
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 142
+    },
+    {
+      "stat": "CleaningRadius",
+      "gain": 1,
+      "price": 145
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 148
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 151
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 154
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 157
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 160
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 163
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 166
+    },
+    {
+      "stat": "ItemsInHands",
+      "gain": 1,
+      "price": 169
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 172
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 175
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 178
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 181
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 184
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 187
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 190
+    },
+    {
+      "stat": "Magnet",
+      "gain": 1,
+      "price": 193
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 196
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 199
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 202
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 205
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 208
+    },
+    {
+      "stat": "Income",
+      "gain": 3,
+      "price": 211
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 214
+    },
+    {
+      "stat": "TipsIncome",
+      "gain": 1,
+      "price": 217
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 220
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 223
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 226
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 229
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 232
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 235
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 238
+    },
+    {
+      "stat": "CleaningSpeed",
+      "gain": 1,
+      "price": 241
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 244
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 247
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 250
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 253
+    },
+    {
+      "stat": "Income",
+      "gain": 4,
+      "price": 256
+    },
+    {
+      "stat": "Income",
+      "gain": 5,
+      "price": 259
+    },
+    {
+      "stat": "Income",
+      "gain": 5,
+      "price": 262
+    },
+    {
+      "stat": "Speed",
+      "gain": 1,
+      "price": 265
+    },
+    {
+      "stat": "CleaningRadius",
+      "gain": 1,
+      "price": 268
+    }
+  ],
+  "pass": [
+    {
+      "stage": -1,
+      "items": [
+        {
+          "id": "-1",
+          "amount": 0
+        },
+        {
+          "id": "-1",
+          "amount": 0
+        },
+        {
+          "id": "PlayerSkinRedManager",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "stage": 0,
+      "items": [
+        {
+          "id": "-1",
+          "amount": 0
+        },
+        {
+          "id": "NoAds",
+          "amount": 500
+        },
+        {
+          "id": "NoAds",
+          "amount": 750
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 100
+        },
+        {
+          "id": "Gem",
+          "amount": 150
+        },
+        {
+          "id": "Gem",
+          "amount": 400
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 200
+        },
+        {
+          "id": "Soft",
+          "amount": 600
+        },
+        {
+          "id": "Soft",
+          "amount": 1800
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 5
+        },
+        {
+          "id": "Token",
+          "amount": 10
+        },
+        {
+          "id": "Token",
+          "amount": 30
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 700
+        },
+        {
+          "id": "Gem",
+          "amount": 50
+        },
+        {
+          "id": "Gem",
+          "amount": 150
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1000
+        },
+        {
+          "id": "Ticket",
+          "amount": 1
+        },
+        {
+          "id": "Ticket",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 7
+        },
+        {
+          "id": "Token",
+          "amount": 10
+        },
+        {
+          "id": "Token",
+          "amount": 30
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1900
+        },
+        {
+          "id": "Soft",
+          "amount": 5700
+        },
+        {
+          "id": "Soft",
+          "amount": 17100
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 2400
+        },
+        {
+          "id": "Gem",
+          "amount": 70
+        },
+        {
+          "id": "Gem",
+          "amount": 210
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 10
+        },
+        {
+          "id": "Token",
+          "amount": 15
+        },
+        {
+          "id": "Token",
+          "amount": 45
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1000
+        },
+        {
+          "id": "Gem",
+          "amount": 90
+        },
+        {
+          "id": "Gem",
+          "amount": 270
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1800
+        },
+        {
+          "id": "Ticket",
+          "amount": 2
+        },
+        {
+          "id": "Ticket",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 15
+        },
+        {
+          "id": "Token",
+          "amount": 20
+        },
+        {
+          "id": "Token",
+          "amount": 60
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 3600
+        },
+        {
+          "id": "Soft",
+          "amount": 10800
+        },
+        {
+          "id": "Soft",
+          "amount": 32400
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 4700
+        },
+        {
+          "id": "Gem",
+          "amount": 110
+        },
+        {
+          "id": "Gem",
+          "amount": 330
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 4700
+        },
+        {
+          "id": "Gem",
+          "amount": 130
+        },
+        {
+          "id": "Gem",
+          "amount": 390
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 20
+        },
+        {
+          "id": "Token",
+          "amount": 30
+        },
+        {
+          "id": "Token",
+          "amount": 90
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1900
+        },
+        {
+          "id": "Gem",
+          "amount": 150
+        },
+        {
+          "id": "Gem",
+          "amount": 450
+        }
+      ]
+    },
+    {
+      "stage": 18,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 3200
+        },
+        {
+          "id": "Ticket",
+          "amount": 3
+        },
+        {
+          "id": "Ticket",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "items": [
+        {
+          "id": "Token",
+          "amount": 25
+        },
+        {
+          "id": "Token",
+          "amount": 40
+        },
+        {
+          "id": "Token",
+          "amount": 120
+        }
+      ]
+    },
+    {
+      "stage": 20,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 6400
+        },
+        {
+          "id": "Soft",
+          "amount": 19300
+        },
+        {
+          "id": "Soft",
+          "amount": 57900
+        }
+      ]
+    },
+    {
+      "stage": 21,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 8400
+        },
+        {
+          "id": "Gem",
+          "amount": 150
+        },
+        {
+          "id": "Gem",
+          "amount": 450
+        }
+      ]
+    },
+    {
+      "stage": 22,
+      "items": [
+        {
+          "id": "PlayerSkinBlueManager",
+          "amount": 1
+        },
+        {
+          "id": "Gem",
+          "amount": 250
+        },
+        {
+          "id": "Gem",
+          "amount": 750
+        }
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "day": 1,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.4
+        },
+        {
+          "id": "Token",
+          "amount": 2.0
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.6
+        },
+        {
+          "id": "Token",
+          "amount": 4.0
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.8
+        },
+        {
+          "id": "Token",
+          "amount": 6.0
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.0
+        },
+        {
+          "id": "Gem",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.2
+        },
+        {
+          "id": "Token",
+          "amount": 8.0
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Gem",
+          "amount": 30.0
+        },
+        {
+          "id": "Soft",
+          "amount": 3.0
+        },
+        {
+          "id": "Token",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.6000000000000001
+        },
+        {
+          "id": "Token",
+          "amount": 4.0
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.8
+        },
+        {
+          "id": "Token",
+          "amount": 6.0
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.0
+        },
+        {
+          "id": "Token",
+          "amount": 8.0
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.2
+        },
+        {
+          "id": "Gem",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.4
+        },
+        {
+          "id": "Token",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Gem",
+          "amount": 30.0
+        },
+        {
+          "id": "Soft",
+          "amount": 3.2
+        },
+        {
+          "id": "Token",
+          "amount": 12.0
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.7
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.8
+        },
+        {
+          "id": "Token",
+          "amount": 6.0
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.0
+        },
+        {
+          "id": "Token",
+          "amount": 8.0
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.2
+        },
+        {
+          "id": "Token",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.4
+        },
+        {
+          "id": "Gem",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.5999999999999999
+        },
+        {
+          "id": "Token",
+          "amount": 12.0
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Gem",
+          "amount": 30.0
+        },
+        {
+          "id": "Soft",
+          "amount": 3.4
+        },
+        {
+          "id": "Token",
+          "amount": 15.0
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 0.8999999999999999
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.0
+        },
+        {
+          "id": "Token",
+          "amount": 8.0
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.2
+        },
+        {
+          "id": "Token",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.4
+        },
+        {
+          "id": "Token",
+          "amount": 12.0
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.5999999999999999
+        },
+        {
+          "id": "Gem",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "doubleable": true,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 1.7999999999999998
+        },
+        {
+          "id": "Token",
+          "amount": 15.0
+        }
+      ]
+    },
+    {
+      "day": 28,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Gem",
+          "amount": 30.0
+        },
+        {
+          "id": "Soft",
+          "amount": 3.6
+        },
+        {
+          "id": "Token",
+          "amount": 20.0
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 3.0
+        },
+        {
+          "id": "Token",
+          "amount": 10.0
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Soft",
+          "amount": 4.0
+        },
+        {
+          "id": "Token",
+          "amount": 20.0
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "Gem",
+          "amount": 30.0
+        },
+        {
+          "id": "Soft",
+          "amount": 5.0
+        },
+        {
+          "id": "Token",
+          "amount": 30.0
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "doubleable": false,
+      "items": [
+        {
+          "id": "PlayerSkinRabbit",
+          "amount": 0.0
+        },
+        {
+          "id": "Gem",
+          "amount": 70.0
+        },
+        {
+          "id": "Soft",
+          "amount": 7.0
+        },
+        {
+          "id": "Token",
+          "amount": 35.0
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "StarThreshold": 15,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 25,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 35,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 35,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 60,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 45,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 75,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 60,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 90,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 70,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 105,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 80,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 120,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 90,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 135,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 105,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 150,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 115,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 165,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 125,
+          "ItemId": "Gem"
+        }
+      ]
+    },
+    {
+      "StarThreshold": 180,
+      "IsFree": false,
+      "Rewards": [
+        {
+          "Count": 150,
+          "ItemId": "Gem"
+        }
+      ]
+    }
+  ]
+}

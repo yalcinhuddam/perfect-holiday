@@ -1,0 +1,228 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+namespace HotelPlay {
+public sealed partial class SunnyBeach {
+    readonly struct Mission {
+        public readonly string title;
+        public readonly int icon,done,total;
+        public readonly Vector2 point;
+        public Mission(string title,int icon,Vector2 point,int done=0,int total=1){
+            this.title=title;this.icon=icon;this.point=point;this.done=done;this.total=total;
+        }
+    }
+    int ServiceIcon(int i){
+        if(i==Gate)return 5;
+        if(i==3||i==PalmStaff)return 24;
+        if(i==4||i==PalmWC)return 19;
+        if(i==5)return 3;
+        return Bar(Plot(i))?21:23;
+    }
+    Mission InvestTask(int slot){
+        int cost=PriceOf(slot);
+        string label=slot==Gate?"Köprüyü aç":UpgradeTitle(slot)+(s.rank[slot]>0?" geliştir":slot==3||slot==5||slot==PalmStaff?" al":" aç");
+        return new(label,ServiceIcon(slot),pads[slot],s.paid[slot],cost);
+    }
+    Mission CurrentTask(){
+        if(s.served==0)return new("İlk misafiri karşıla",3,desk);
+        for(int i=0;i<Count;i++)if(inUse[i]&&s.stock[i]==0)
+            return s.rolls==0?new("Depodan rulo al",19,depot):new("WC’ye rulo götür",19,PaperDrop(i));
+        if(Expanded&&Tier(3)==0&&!East&&s.cash>=PriceOf(PalmStart)-s.paid[PalmStart])return new("Palm Beach’e geç",5,new(Span/2+.8f,-1.8f));
+        if(invest>=0&&PriceOf(invest)>0)return InvestTask(invest);
+        if(s.award&&!Expanded&&PriceOf(Gate)>0&&s.cash>=PriceOf(Gate)-s.paid[Gate])return InvestTask(Gate);
+        if(East&&Tier(3)==0&&PriceOf(PalmStart)>0&&s.cash>0)return InvestTask(PalmStart);
+        int j=NextJob(player.Position,100);
+        if(j>=0){
+            int i=j/3,bits=s.dirt[i],left=(bits&1)+((bits>>1)&1)+((bits>>2)&1);
+            return new(Bar(i)?"Barı hazırla":"Şezlongu hazırla",Bar(i)?21:4,Job(j),3-left,3);
+        }
+        if(s.completed==0&&s.desk>0)return new("Gişe gelirini al",1,bank);
+        if(s.completed==0&&occupied[0])return new("Misafiri takip et",23,sites[0]);
+        int start=East?PalmStart:0,end=East?ids.Length:Gate+1;
+        int next=-1;
+        for(int i=start;i<end;i++){
+            int cost=PriceOf(i);
+            if(cost<=0)continue;
+            if(next<0||s.rank[i]<s.rank[next])next=i;
+            if(s.rank[i]==0&&s.cash>=cost-s.paid[i])return InvestTask(i);
+        }
+        if(next>=0&&s.cash>=PriceOf(next)-s.paid[next])return InvestTask(next);
+        for(int i=0;i<Count;i++)if(s.tips[i]>0)return new("Bahşişi al",1,Tip(i));
+        if(s.desk>0)return new("Gişe gelirini al",1,bank);
+        if(s.wc>0||s.palmCash>0)return new("WC gelirini al",1,WcPay(s.wc>0?0:1));
+        if(!clerk&&Available()>=0)return new("Misafir karşıla",3,desk);
+        if(next>=0)return InvestTask(next);
+        if(East)return new("Sunny Beach’e dön",5,desk);
+        return new("Misafirleri karşıla",3,desk);
+    }
+    void PriceTag(Vector2 p,int remaining){
+        Pill(Box(p.x,p.y,99,46),new Color(.42f,.22f,.09f,.13f),15);
+        SpriteRegion(Box(p.x-43,p.y-29,40,33),877,714,40,33);
+        SpriteRegion(Box(p.x+42,p.y-29,40,33),959,714,40,33);
+        SpriteRegion(Box(p.x-43,p.y+30,41,32),877,774,41,32);
+        SpriteRegion(Box(p.x+42,p.y+30,42,32),958,774,42,32);
+        SpriteRegion(Box(p.x-25,p.y,36,35),897,742,36,35);
+        NumberLine(Box(p.x+18,p.y-1,55,32),Digits(remaining),Face.Price);
+    }
+    bool OnBeach(Vector2 p,float margin=18)=>p.x>coast.x+margin&&p.x<coast.xMax-margin&&p.y>coast.y+108&&!Grow(MenuBox,margin).Contains(p)&&p.y<coast.yMax-(HudStage==2?122:32);
+    void Guide(Vector2 target){
+        Vector2 playerPos=player.Position;
+        if(Expanded&&(target.x>Span/2)!=East&&Abs(playerPos.x-(East?Span:0))<5.9f)
+            target=new(East?Span-6:6,-1.8f);
+        Vector2 at=Project(target,.25f);
+        Vector2 p=Project(playerPos,.25f);
+        Vector2 d=at-p;
+        if(d.sqrMagnitude<36*36)return;
+        float angle=Atan2(d.y,d.x)*Rad2Deg-90;
+        Vector2 arrow=p+Vector2.ClampMagnitude(d,115);
+        arrow.x=Clamp(arrow.x,coast.x+35,coast.xMax-35);
+        arrow.y=Clamp(arrow.y,coast.y+120,coast.yMax-143);
+        var old=GUI.matrix;
+
+        GUIUtility.RotateAroundPivot(angle+90,arrow);
+        SpriteRegion(Box(arrow.x,arrow.y,48,27),1401,515,48,27);
+        GUI.matrix=old;
+    }
+
+    void PlotMarks(Mission task){
+        for(int i=0;i<ids.Length;i++){
+            int cost=PriceOf(i);
+            if(cost<=0)continue;
+            Vector2 p=Project(pads[i],.06f);
+            if(!OnBeach(p,0))continue;
+            bool close=Near(player.Position,pads[i],2.85f);
+            bool selected=guideUntil>Time.time&&(route??task.point)==pads[i];
+            // Keep passive upgrades off the furniture. The price reappears on approach.
+            if(s.rank[i]>0&&!close&&!selected&&task.point!=pads[i]&&s.paid[i]==0)continue;
+            // Keep the price and corners at the same world point used by Invest.
+            float radius=Reach(i,s.rank[i]>0);
+            float scale=Abs(Project(pads[i]+Vector2.right*radius,.06f).x-p.x)/60f;
+            var old=GUI.matrix;
+            GUIUtility.ScaleAroundPivot(Vector2.one*scale,p);
+            PriceTag(p,cost-s.paid[i]);
+            if(s.paid[i]>0)Pill(new(p.x-40,p.y+21,80f*s.paid[i]/cost,5),Ocean,3);
+            if(invest==i||Near(player.Position,pads[i],radius))Caption(Box(p.x,p.y+60,145,28),UpgradeTitle(i),16,HudNavy,2,Milk);
+            GUI.matrix=old;
+        }
+    }
+    const int TableIcon=17, BarStoolIcon=20, BlenderIcon=22, BarGlassIcon=25;
+    Texture2D barTasks,tableBlenderTasks;
+    void StatusIcon(Vector2 p,int icon,float opacity=1){
+        if(opacity<=0||!OnBeach(p))return;
+        var shadow=HudShadow;
+        shadow.a*=opacity*opacity;
+        Pill(Box(p.x,p.y+3,46,46),shadow,24);
+        if(icon==15)SpriteRegion(Box(p.x,p.y,56,56),610,326,56,56);
+        else if(icon==16)SpriteRegion(Box(p.x,p.y,56,56),857,323,56,56);
+        else if(icon==TableIcon||icon==BlenderIcon){
+            if(!tableBlenderTasks)tableBlenderTasks=Resources.Load<Texture2D>("TableBlenderTasks");
+            GUI.DrawTextureWithTexCoords(Box(p.x,p.y,56,56),tableBlenderTasks,new Rect(icon==TableIcon?0:.5f,0,.5f,1));
+        }
+        else if(icon==BarStoolIcon||icon==BarGlassIcon){
+            if(!barTasks)barTasks=Resources.Load<Texture2D>("BarTasks");
+            GUI.DrawTextureWithTexCoords(Box(p.x,p.y,56,56),barTasks,new Rect(icon==BarStoolIcon?0:.5f,0,.5f,1));
+        }else{
+            Pill(Box(p.x,p.y,49,49),Milk,25);
+            HudGloss(Box(p.x,p.y,44,44),Tint("197ebf"),22);
+            Icon(icon,Box(p.x,p.y,36,36));
+        }
+    }
+    int CleaningIcon(int j){
+        int plot=j/3,part=j%3;
+        if(!Needs(j)||s.pendingDesign==plot+1)return -1;
+        if(Bar(plot))return part==0?BarStoolIcon:part==1?BlenderIcon:BarGlassIcon;
+        return 15+part;
+    }
+    void CleaningMark(int j,Vector2 feet,Vector2 head){
+        int icon=CleaningIcon(j);
+        if(icon<0)return;
+        var ground=Job(j);
+        var p=Project(ground,CleanHeight);
+        if(!OnBeach(p))return;
+        // Preserve the original interaction footprint while reducing visual clutter.
+        float radius=Abs(Project(ground+Vector2.right*CleanRadius,CleanHeight).x-p.x);
+        float scale=radius/27f;
+        p=new Vector2(Round(p.x),Round(p.y));
+        var old=GUI.matrix;
+        var tint=GUI.color;
+        var body=new Vector2(feet.x,Clamp(p.y,head.y,Lerp(feet.y,head.y,.23f)));
+        float gap=Vector2.Distance(body,p)/Max(1,radius);
+        float alpha=SmoothStep(0,1,InverseLerp(.5f,1.55f,gap));
+        if(job==j)alpha=Max(.4f,alpha);
+        GUI.color=new Color(tint.r,tint.g,tint.b,tint.a*alpha);
+        GUIUtility.ScaleAroundPivot(Vector2.one*(scale*.78f),p);
+        StatusIcon(p,icon,alpha);
+        GUI.color=tint;
+        GUI.matrix=old;
+        float progress=job==j?Clamp01(elapsed):Done(j);
+        if(progress>0){
+            GUIUtility.ScaleAroundPivot(Vector2.one*(scale*.9f),p);
+            float y=p.y+31;
+            Pill(Box(p.x,y+2,68,15),HudShadow,8);
+            Pill(Box(p.x,y,68,15),Milk,8);
+            Pill(Box(p.x,y,64,11),HudNavy,6);
+            float width=62*progress;
+            Pill(new(p.x-31,y-4.5f,width,9),Tint("86ed20"),Min(4.5f,width*.5f));
+        }
+        GUI.matrix=old;
+    }
+    void WorkMarks(){
+        var feet=Project(player.Position);
+        var head=Project(player.Position,2.1f);
+        for(int i=0;i<Count;i++){
+            if(s.dirt[i]!=0)
+                for(int j=i*3;j<i*3+3;j++)CleaningMark(j,feet,head);
+            if(s.rank[WC(i/3)]==0)continue;
+            Vector2 wc=Project(PaperDrop(i),.06f);
+            if(HudStage>0&&Grow(CompassBox,22).Contains(wc))wc.y=CompassBox.y-27;
+            if(s.stock[i]==0)StatusIcon(wc,19);
+            else if(OnBeach(wc)&&Near(player.Position,PaperDrop(i),3.4f))NumberLine(Box(wc.x,wc.y,51,25),s.stock[i]+"/"+cast.economy.customersPerToiletPaperPack,Face.Stars);
+        }
+        if(s.rank[4]>0){
+            var rack=Project(depot,.6f);
+            if(OnBeach(rack,41))Caption(Box(rack.x,rack.y,78,24),"Rulo "+s.rolls+"/3",17,HudNavy,2,Milk);
+        }
+    }
+    void MoveHelp(){
+        if(held){
+            Vector2 b=new(drag.x/ui,h-drag.y/ui);
+            Vector2 d=Vector2.ClampMagnitude((Vector2)Input.mousePosition-drag,55*ui)/ui;d.y*=-1;
+            Pill(Box(b.x,b.y,102,102),new Color(1,1,1,.36f),51);
+            Pill(Box(b.x+d.x,b.y+d.y,41,41),Color.white,21);
+        }else if(s.served==0&&!Guided){
+            Vector2 b=new(coast.x+84,coast.yMax-323);
+            Pill(Box(b.x,b.y,145,81),new Color(.55f,.28f,.08f,.12f),41);
+            Vector2 Path(float a)=>b+new Vector2(55*Cos(a),-24*Sin(2*a));
+            SpriteRegion(Box(b.x,b.y,123,61),240,701,123,61);
+            Vector2 hand=Path(Time.time*2.1f);
+            SpriteRegion(Box(hand.x+16,hand.y+20,45,47),88,707,45,47);
+        }
+    }
+    void SceneMarks(Mission m){
+        if(Event.current.type!=EventType.Repaint)return;
+        if(!Guided){
+            PlotMarks(m);
+            WorkMarks();
+            if(offerLive&&!East&&rocketArt){
+                var pos=Project(pads[Gate],1.2f);
+                Art(Box(pos.x,pos.y,55,55),rocketArt,79,179,155,181);
+            }
+            if(s.served==0||service>0&&!clerk){
+                var b=Project(desk+Vector2.down*.89f,.53f)+new Vector2(1,4);
+                SpriteRegion(Box(Round(b.x),Round(b.y),168,82),173,604,168,82);
+                if(service>0)Pill(new(b.x-54,b.y+32,108*Clamp01(service),7),Ocean,4);
+                SpriteRegion(new(Round(b.x)-21,Round(b.y)-66,36,32),235,580,36,32);
+            }
+            if(guideUntil>Time.time)Guide(route??m.point);
+            else if(Expanded&&!East&&Tier(3)==0&&m.icon==5){
+                Vector2 bridge=Project(new Vector2(5.92f,-1.8f),.26f);
+                if(bridge.x>coast.center.x+135)
+                    SpriteRegion(Box(Round(Min(coast.xMax-111,bridge.x-76)),Round(bridge.y)-53,48,27),1401,515,48,27);
+                else Guide(m.point);
+            }
+        }
+        var marker=Project(player.Position,2.425f);
+        SpriteRegion(Box(Round(marker.x)+1,Round(marker.y),32,26),240,472,32,26);
+        MoveHelp();
+    }
+}
+}

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MAT_CleanerFloorPileDissolve
+  m_Shader: {fileID: 4800000, guid: d4c2998c9e003cf498da821808fba455, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _DirtMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FilmGrain:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FilmNoiseA:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FilmNoiseB:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _CoverThreshold: -1
+      _DepthBias: 0.35
+      _DirectionWeight: 0.3
+      _DirtFade: 1
+      _DirtMaskOn: 0
+      _DirtMaskWarp: 0.6
+      _EdgeWidth: 0.06
+      _FilmCover: 0
+      _HeightWeight: 0.35
+      _NoiseScale: 5
+      _NoiseWeight: 0.35
+      _Progress: 0
+      _Radius: 1.5
+      _RankTop: 1
+      _Seed: 0
+      _TopThreshold: -1
+    m_Colors:
+      _Approach: {r: 0, g: 0, b: 1, a: 0}
+      _Center: {r: 0, g: 0, b: 0, a: 0}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _DirtMaskRect: {r: 0, g: 0, b: 1, a: 1}
+      _DirtShade0: {r: 1, g: 1, b: 1, a: 1}
+      _DirtShade1: {r: 1, g: 1, b: 1, a: 1}
+      _DirtShade2: {r: 1, g: 1, b: 1, a: 1}
+      _EdgeTint: {r: 0.72, g: 0.62, b: 0.5, a: 1}
+      _FilmNoiseRect: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0
