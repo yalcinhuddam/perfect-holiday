@@ -23,19 +23,18 @@ public sealed partial class SunnyBeach {
 
     // Independent starboard berth. No normal ferry seat, room, queue or rent.
     static readonly Vector2 VipBerth=new(-SternX+.52f,PierZ);
-    static readonly Vector2 VipStand=new(-4.57f,-1.89f);
-    static readonly Vector2 VipCircle=VipStand+new Vector2(1.05f,-.36f);
-    const float VipLaneZ=CounterZ-1.50f;
+    static readonly Vector2 VipStand=Hotel(-13.2f,2.14f);
+    static readonly Vector2 VipCircle=Hotel(-13.2f,1.45f);
+    const float VipLaneZ=-2.15f;
     static readonly Vector2[] VipEntry={VipBerth,new(1.05f,PierZ),new(1.05f,VipLaneZ),
-        new(-2.44f,VipLaneZ),new(-2.44f,-1.94f),VipStand};
-    // End the paid route beside the depot. Only the walk back to the boat
-    // follows the pier, so its distance cannot change the number of tips.
-    static readonly Vector2[] VipWalk={VipStand,new(0,-1.68f),new(0,4.54f),
-        new(0,-1.68f),new(-2.44f,-1.94f),new(-2.44f,-6.90f),new(-2.26f,-6.90f)};
-    static readonly Vector2[] VipExit={VipWalk[^1],new(VipWalk[^1].x,VipLaneZ),new(-.91f,VipLaneZ),new(-.91f,PierZ),VipBerth};
-    static readonly Vector2[] VipReturn={VipStand,VipWalk[4],VipWalk[5],VipWalk[^1]};
-    static readonly Vector2[] VipSpots={new(-3.71f,-1.43f),new(-.45f,-1.4f),
-        new(.65f,1.5f),new(-.44f,4.48f),new(-2.32f,-6.53f)};
+        new(5.85f,VipLaneZ),VipStand};
+    // Keep the 30-tip parade independent of the longer boat approach.
+    static readonly Vector2[] VipWalk={VipStand,new(5.85f,4.6f),new(0,4.6f),
+        new(0,8.1f),new(0,4.6f),new(-4.65f,4.6f)};
+    static readonly Vector2[] VipExit={VipWalk[^1],new(-4.65f,VipLaneZ),new(-.91f,VipLaneZ),new(-.91f,PierZ),VipBerth};
+    static readonly Vector2[] VipReturn={VipStand,new(5.85f,4.6f),VipWalk[^1]};
+    static readonly Vector2[] VipSpots={new(5.85f,-1.45f),new(5.45f,4.3f),
+        new(.8f,4.4f),new(-.4f,8.24f),new(-4.45f,4.27f)};
     static float Duration(Vector2[] path){
         float length=0;
         for(int i=1;i<path.Length;i++)length+=Vector2.Distance(path[i-1],path[i]);
@@ -246,7 +245,7 @@ public sealed partial class SunnyBeach {
     }
     void PickUpVipTips(Vector2 p){
         for(int i=0;i<VipSpots.Length;i++)
-            if(s.vip.tips[i]>0&&Near(p,VipSpots[i],1.5f))Collect(ref s.vip.tips[i],VipPile+i,p);
+            if(s.vip.tips[i]>0&&NearMoney(p,VipSpots[i],1.5f))Collect(ref s.vip.tips[i],VipPile+i,p);
     }
     void ReleaseVip(){
         if(vipPortrait){vipPortrait.Release();Destroy(vipPortrait);vipPortrait=null;}

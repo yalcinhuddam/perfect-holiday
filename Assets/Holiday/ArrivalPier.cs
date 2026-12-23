@@ -5,14 +5,15 @@ using static UnityEngine.Mathf;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     // The jetty origin is the boarding lane, the launch pivot is its open stern.
-    // Sunny Beach only: the original 1.35 m extension plus the 7 m arrival lane.
-    const float ShoreExtension=1.35f+7f;
-    const float CounterZ=-4.05f-ShoreExtension;
-    const float PierZ=CounterZ-7.5f, SternX=-5.645f, Offshore=19f;
+    const float CounterX=.02f, CounterZ=1.64f;
+    const float PierZ=-10.28f, SternX=-5.645f, Offshore=19f;
     const float ReturnZ=PierZ+1.33f, PierFront=PierZ-2.04f;
-    const float SandLimit=PierZ+3.13f, LandingLimit=PierZ+1.52f;
-    static Vector2 WelcomeStart=>desk+Vector2.up*3.15f;
-    const int LineCapacity=4, Seats=2;
+    const float SandLimit=-6.5f, LandingLimit=PierZ+1.52f, PierWidth=1.65f;
+    const float PierNeck=PierZ+3.13f;
+    static Vector2 WelcomeStart=>Hotel(-7.1f,-4.96f);
+    const int LineCapacity=3, Seats=2;
+    int OpenSeats=>LineCapacity*Lanes-queue.Count-counters[1].waiting.Count-landing.Count;
+    int nextLine;
     enum Sailing { Inbound, Landing, Moored, Boarding, Outbound }
     Sailing sailing;
     Transform launch,foam;
@@ -30,9 +31,9 @@ public sealed partial class SunnyBeach {
         contacts.Build(this,deck);
         Shadow(launch,P(-2.42f,-.341f,0),7.1f,3.85f);
     }
-    // At opening the first pair is already waiting. The next pair is on final approach.
+    // Each active lane starts with two waiting and one arriving by boat.
     void StartFerry(){
-        for(int k=0;k<2;k++)queue.Add(Guest(Line(k)));
+        for(int i=0;i<Lanes;i++)for(int k=0;k<2;k++)counters[i].waiting.Add(Guest(Line(k,i)));
         StartCrossing();
         sailTime=.726f;
         if(s.served==0)pierIntro=4.27f;
@@ -40,7 +41,7 @@ public sealed partial class SunnyBeach {
     }
     void StartCrossing(){
         sailing=Sailing.Inbound;sailTime=0;
-        int count=Min(Seats,LineCapacity-queue.Count-landing.Count);
+        int count=Min(Seats,OpenSeats);
         for(int i=0;i<count;i++){
             var rider=Guest(new Vector2(SternX-Offshore,PierZ));
             rider.transform.rotation=Rot(0,90);
@@ -73,13 +74,32 @@ public sealed partial class SunnyBeach {
             bool moved=(player.Position-WelcomeStart).sqrMagnitude>.003f;
             pierIntro=Max(0,pierIntro-dt*(moved?5:1));
         }
-        for(int q=0;q<queue.Count;q++)Walk(queue[q],Line(q),QueueWalkSpeed,dt);
+        for(int lane=0;lane<Lanes;lane++){
+            var line=counters[lane].waiting;
+            for(int q=0;q<line.Count;q++){
+                var guest=line[q];
+                var target=Line(q,lane);
+                // Use the starboard side until the pier widens onto the beach.
+                if(Lanes==2&&guest.Position.y<SandLimit)target=new(.43f,SandLimit);
+                if(q>0)target.y=Max(guest.Position.y,Min(target.y,line[q-1].Position.y-2));
+                var next=Vector2.MoveTowards(guest.Position,target,QueueWalkSpeed*dt);
+                var direction=target-guest.Position;
+                guest.Move(next,direction.sqrMagnitude>.01f?direction:Vector2.up);
+            }
+        }
         // Follow an L-shaped path. Join the line only after clearing the landing.
         for(int i=0;i<landing.Count;){
             var guest=landing[i];
-            bool joined=Walk(guest,new Vector2(Line(0).x,PierZ),GuestWalkSpeed,dt);
+            bool joined=Walk(guest,new Vector2(Lanes==2?.43f:Line(0).x,PierZ),GuestWalkSpeed,dt);
             if(guest.Position.x<SternX)guest.transform.position+=Vector3.up*.079f;
-            if(joined){queue.Add(guest);landing.RemoveAt(i);}
+            if(joined){
+                // Refill the lane that has vacancies; break ties in alternation.
+                int a=queue.Count,b=counters[1].waiting.Count;
+                int lane=Lanes==1?0:a==b?nextLine:a<b?0:1;
+                counters[lane].waiting.Add(guest);
+                nextLine=1-lane;
+                landing.RemoveAt(i);
+            }
             else i++;
         }
         // Departures wait along the rear edge, leaving the landing lane unobstructed.
@@ -111,7 +131,7 @@ public sealed partial class SunnyBeach {
                         boarding=returning.Count>1&&returning[1].Position.x< -3.31f?Seats:1;
                         sailing=Sailing.Boarding;
                     }
-                }else if(queue.Count+landing.Count<LineCapacity){
+                }else if(OpenSeats>0){
                     sailing=Sailing.Outbound;sailTime=0;
                 }
                 break;
@@ -129,18 +149,39 @@ public sealed partial class SunnyBeach {
         }
         PositionLaunch();
     }
-    // The shore-side boards are flush with the sand all the way from supply to WC.
-    // Only the port shoulder still has a crosswise rope. Slide along its near face.
-    static Vector2 PierLimits(Vector2 old,Vector2 p){
-        if(p.x>Span/2){p.y=Max(p.y,-7.6f);return p;}
-        const float portRail=-1.12f, side=5.02f;
-        if(p.y>=SandLimit)return p;
-
-        // Enter through the open starboard apron, never snap to the central queue.
-        if(old.y>=SandLimit&&(p.x<portRail||p.x>side)){
-            p.y=SandLimit;
+    // Keep movement continuous at the lobby, the storage wing and the zone seam.
+    Vector2 BeachLimits(Vector2 old,Vector2 p){
+        if(WingLimits(old,ref p))return p;
+        p.y=Min(p.y,CoralOpen?51.7f:Expanded?36.7f:21.7f);
+        if(CoralOpen&&old.x< -8.99f&&old.y<ZoneStart){
+            p.y=Clamp(p.y,-5.93f,-.8f);p.x=Max(-17.3f,p.x);return p;
+        }
+        if(CoralOpen&&p.x< -8.99f&&p.y>=-5.93f&&p.y<=-.8f)return p;
+        if(CoralOpen){
+            if(old.y>=38.6f&&Abs(p.x)>10.6f)p.y=Max(38.6f,p.y);
+            if(p.y>=38.6f){p.x=Clamp(p.x,-18,18);return p;}
+        }
+        if(p.y<SandLimit)return PierLimits(old,p);
+        if(p.x>9.09f && DepotOpen && ((old.x>9.09f&&old.y<ZoneStart)||(p.y>=-5.93f&&p.y<=-.8f))){
+            p.x=Min(p.x,17.30f);
+            p.y=Clamp(p.y,-5.93f,-.8f);
             return p;
         }
+        if(p.y<ZoneStart&&old.y>=ZoneStart&&(p.x< -8.99f||p.x>9.09f))p.y=ZoneStart;
+        if(p.y<ZoneStart)p.x=Clamp(p.x,-8.99f,9.09f);
+        else p.x=Clamp(p.x,-10.6f,10.6f);
+        return p;
+    }
+    static Vector2 PierLimits(Vector2 old,Vector2 p){
+        const float portRail=-1.12f, side=5.02f;
+        if(p.y>=SandLimit)return p;
+        if(p.y>=PierNeck){
+            if(old.y>=SandLimit&&Abs(p.x)>PierWidth){p.y=SandLimit;return p;}
+            if(old.y<PierNeck&&(p.x<portRail||p.x>PierWidth)){p.y=PierNeck-.001f;return p;}
+            p.x=Clamp(p.x,old.y>=PierNeck?-PierWidth:portRail,PierWidth);
+            return p;
+        }
+        if(old.y>=PierNeck&&p.x<portRail){p.y=PierNeck;return p;}
         if(p.x<portRail&&p.y>LandingLimit){
             if(old.y<=LandingLimit)p.y=LandingLimit;
             else p.x=portRail;

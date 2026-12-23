@@ -3,8 +3,8 @@ using UnityEngine;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     GameObject loungerCollection;
-    readonly GameObject[] freshDrink=new GameObject[6];
-    readonly CurtainPair[] curtains=new CurtainPair[6];
+    readonly GameObject[] freshDrink=new GameObject[PlotCount];
+    readonly CurtainPair[] curtains=new CurtainPair[PlotCount];
 
     static string DesignId(int tier,int style){
         if(tier<=1)return "Level1";
@@ -60,8 +60,8 @@ public sealed partial class SunnyBeach {
         DirtVisual(i);
     }
 
-    readonly Transform[] pillows=new Transform[6];
-    readonly Vector3[] pillowHomes=new Vector3[6];
+    readonly Transform[] pillows=new Transform[PlotCount];
+    readonly Vector3[] pillowHomes=new Vector3[PlotCount];
 
     void LayDown(int plot,HotelActor guest){
         guest.Sleep(rest[plot]);

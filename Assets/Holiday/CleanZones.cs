@@ -7,13 +7,15 @@ public sealed partial class SunnyBeach {
     const float CleanRadius=.54f, CleanDepth=.84f, CleanHeight=.086f;
 
     int CleaningZone(Vector2 feet){
+        int closest=-1;
+        float reach=CurrentSkills.CleanReach,best=reach*reach;
         for(int j=0;j<Count*3;j++){
             if(!Needs(j))continue;
             var d=feet-Job(j);
             d.x/=CleanRadius;d.y/=CleanDepth;
-            if(d.sqrMagnitude<=1)return j;
+            if(d.sqrMagnitude<=best){best=d.sqrMagnitude;closest=j;}
         }
-        return -1;
+        return closest;
     }
 }
 }

@@ -22,7 +22,23 @@ public sealed partial class SunnyBeach {
         GUI.matrix=Matrix4x4.identity;GUI.Label(scaled,msg,text);GUI.matrix=Matrix4x4.Scale(new(ui,ui,1));
         if(fraction>0)Pill(new(r.x+4,r.yMax-4,(width-8)*Mathf.Clamp01(fraction),4),Yellow);
     }
+    (string walk,string cleaning) CleanerBenefit(int rank){
+        var current=CleanerStats(rank);
+        var next=CleanerStats(rank+1);
+        int walk=Mathf.RoundToInt(100*(next.speed/current.speed-1));
+        int time=Mathf.RoundToInt(100*(1-next.seconds/current.seconds));
+        return ("Yürüme hızı +%"+walk,"Temizlik süresi -%"+time);
+    }
     string UpgradeTitle(int slot){
+        if(slot==Supplier)return SupplyTitle();
+        if(slot==5&&s.rank[5]==1)return "2. gişeci • Çift sıra";
+        if(IsCleaner(slot)){
+            int rank=s.rank[slot];
+            if(rank==0)return "Temizlikçi Eylül";
+            if(rank>=CleanerRanks)return "Eylül • Maksimum";
+            var benefit=CleanerBenefit(rank);
+            return "Eylül "+(rank+1)+" • "+benefit.walk+" • "+benefit.cleaning;
+        }
         int plot=Plot(slot);
         if(plot>=0&&Bar(plot)&&s.rank[slot]>0)return s.rank[slot]==1?"Bar II":"Bar III";
         if(plot>=0&&!Bar(plot))return s.rank[slot]==0?"Şezlong":s.rank[slot]==1?"Şezlong II":"Loca III";
@@ -38,11 +54,7 @@ public sealed partial class SunnyBeach {
                 GUI.DrawTexture(new(p.x-14,p.y-14,28,28),cast.star,ScaleMode.ScaleToFit);
             }
         }
-        if(flightLeft<=0)return;
-        var start=new Vector2(w/2,h/2);
-        float u=Mathf.SmoothStep(0,1,1-flightLeft/Flight);
-        Label(Vector2.Lerp(start,CashPoint,u),"+"+flightCash+" $",18,Yellow,Ink);
-        Label(Vector2.Lerp(start+Vector2.down*42,new(w*.5f,StarPoint.y+65),u),"+"+flightTokens+" jeton",16,Aqua,Color.white);
+        DrawPayout();
     }
     bool ButtonAt(float x,float y,string title,Color bg,float width=146){
         var rect=new Rect(x-width/2,y-21,width,42);
@@ -194,17 +206,32 @@ public sealed partial class SunnyBeach {
         if(externalVideo)return;
         if(reward!=RewardKind.None){
             Pill(new(0,0,w,h),Ink,0);
+            if(reward==RewardKind.Transfer){
+                Label(new(x,y-76),"Seyahat arası • Unity testi",20,Ink,Color.white);
+                if(adLeft>0)Label(new(x,y),Mathf.CeilToInt(adLeft)+" sn",24,Ink,Yellow);
+                else if(ButtonAt(x,y+55,"Devam et",Aqua))CloseReward();
+                return;
+            }
             Label(new(x,y-76),"Ödüllü video  •  Unity testi",19,Ink,Color.white);
             Label(new(x,y-25),adLeft>0?Mathf.CeilToInt(adLeft)+" sn":"Tamamlandı",24,Ink,Yellow);
             if(adLeft>0){if(ButtonAt(x,y+55,"Vazgeç",Pink))CloseReward();}
             else if(ButtonAt(x,y+55,"Ödülü al",Aqua))FinishPreview();
             return;
         }
+        if(prompt!=BeachPrompt.None){DrawBeachPrompt(x,y);return;}
+        if(ridePanel){RideOffer(x,y);return;}
         if(vipPanel){VipOffer(x,y);return;}
+        if(crownPlot>=0){CrownOffer(x,y);return;}
         if(rocket){
             Pill(new(0,0,w,h),new Color(.03f,.06f,.13f,.73f),0);
             if(!rocketArt)rocketArt=Resources.Load<Texture2D>("Rocket2");
-            Art(new(x-124,y-206,248,398),rocketArt,56,154,248,398);
+            if(offerGate==Gate)Art(new(x-124,y-206,248,398),rocketArt,56,154,248,398);
+            else{
+                FrameBox(Box(x,y,310,382),Ocean,34);
+                Icon(1,Box(x,y-102,115,115));
+                Caption(Box(x,y-18,275,40),"Mercan Koyu",27,HudNavy);
+                Caption(Box(x,y+47,275,72),"+"+Digits(offers[CoralStart,0].cash*5)+" $",39,DeepSea);
+            }
             if(offerDelay<=0&&ButtonAt(x+108,y-224,"X",Pink,42))rocket=false;
             if(ButtonAt(x,y+155,"Video • Test",Aqua,108))Watch(RewardKind.Rocket);
             return;
@@ -226,7 +253,17 @@ public sealed partial class SunnyBeach {
         Label(new(x-56,y+86),"+"+e.tokens[s.claimed]+" jeton",16,Ink,Color.white);
         Label(new(x+53,y+86),"+"+e.money[s.claimed]+" $",16,Ink,Color.white);
         if(revealAge<Reveal)return;
-        if(Application.isEditor&&ButtonAt(x,y+166,"2 kat al  •  Video testi",Aqua,184))Watch(RewardKind.Double);
+        if(e.money[s.claimed]>0){
+            bool gems=BeachLevel>=4;
+            if(gems&&ButtonAt(x-85,y+166,"2 kat • 30 elmas",s.gems>=30?Aqua:Ink,155))Claim(true,true);
+            if((Application.isEditor||ShowRewardedVideo!=null)&&ButtonAt(x+(gems?85:0),y+166,
+                ShowRewardedVideo==null?"2 kat • Video testi":"2 kat • Video",Aqua,160)){
+                int expected=s.pendingLevel;
+                RequestMovie(RewardKind.Double,"ad_rewarded_stars_popup",()=>{
+                    if(s.pendingLevel==expected)Claim(true,earned:true);
+                });
+            }
+        }
         if(ButtonAt(x,y+232,"Ödülü al",Ink))Claim(false);
     }
 }

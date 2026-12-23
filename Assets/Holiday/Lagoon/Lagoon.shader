@@ -2,8 +2,12 @@ Shader "Holiday/Lagoon" {
  Properties {
     _MainTex ("R caustics   GB flow   A sand", 2D) = "white" {}
     [HideInInspector] _WestReserve ("West shore", Vector) = (0,0,0,0)
-    [HideInInspector] _ShoreExtension ("Pier shore extension", Float) = 0
-    _East ("Island separation", Float) = 0
+    [HideInInspector] _Lobby ("Lobby", Vector) = (0,0,0,0)
+    [HideInInspector] _OuterLeft ("Left", Vector) = (0,0,0,0)
+    [HideInInspector] _OuterRight ("Right", Vector) = (0,0,0,0)
+    [HideInInspector] _Coral ("Coral", Vector) = (0,0,0,0)
+    [HideInInspector] _Rows ("Room rows", Vector) = (0,0,0,0)
+    [HideInInspector] _SupplyWing ("Supply wing", Vector) = (0,0,0,0)
  }
  SubShader {
  Tags { "RenderType"="Opaque" "Queue"="Geometry+10" }
@@ -14,8 +18,8 @@ Shader "Holiday/Lagoon" {
   #pragma target 3.0
   #include "UnityCG.cginc"
   sampler2D _MainTex;
-  float _East, _ShoreExtension;
-  float4 _WestReserve;
+  float4 _Lobby, _Rows, _Coral, _SupplyWing;
+  float4 _WestReserve,_OuterLeft,_OuterRight;
   struct v2f { float4 pos:SV_POSITION; float2 p:TEXCOORD0; };
   v2f vert(appdata_base v){
       v2f o;
@@ -33,9 +37,11 @@ Shader "Holiday/Lagoon" {
       float time=_Time.y;
       float2 drift=tex2D(_MainTex,p*.066).gb-.5;
       float2 detail=tex2D(_MainTex,turn(p)*.215).gb-.5;
-      const float2 beach=float2(5.26,7.67);
-      float2 offset=float2(0,_ShoreExtension*.5);
-      float sd=min(edge(p+offset,beach+offset),edge(p-float2(_East,0),beach));
+      float sd=min(edge(p-_Lobby.xy,_Lobby.zw),edge(p-_Rows.xy,_Rows.zw));
+      sd=min(sd,edge(p-_OuterLeft.xy,_OuterLeft.zw));
+      sd=min(sd,edge(p-_OuterRight.xy,_OuterRight.zw));
+      sd=min(sd,edge(p-_Coral.xy,_Coral.zw));
+      sd=min(sd,edge(p-_SupplyWing.xy,_SupplyWing.zw));
       sd=min(sd,edge(p-_WestReserve.xy,_WestReserve.zw));
       sd+=.92*drift.x+.24*detail.y+.17*sin(1.65*p.x+1.19*p.y)+.087*sin(2.39*p.x-2.27*p.y);
 

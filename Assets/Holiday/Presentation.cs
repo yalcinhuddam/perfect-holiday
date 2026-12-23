@@ -3,7 +3,7 @@ using UnityEngine;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     enum Shot { Player, Guest, Bath, Paper, Staff, Gate, Bar, Design }
-    enum RewardKind { None, Style, Double, Rocket, Vip }
+    enum RewardKind { None, Style, Double, Rocket, Vip, Calendar, Ride, Crown, Treasure, Material, Income, Transfer }
     Shot shot,prior;
     RewardKind reward;
     HotelActor firstGuest;
@@ -12,14 +12,15 @@ public sealed partial class SunnyBeach {
     int preview,starsFlying,flightCash,flightTokens;
     const float Blend=.6f, Reveal=.85f, StarTime=1.10f, Flight=1.06f;
     bool Guided=>firstGuest||tourLeft>0;
-    bool Modal=>vipPanel||rocket||s.pendingDesign>0||s.pendingLevel>0||reward!=RewardKind.None||flightLeft>0;
-    bool East=>Expanded&&player.Position.x>Span*.5f;
+    bool Modal=>prompt!=BeachPrompt.None||ridePanel||treasurePanel||vipPanel||crownPlot>=0||rocket||s.pendingDesign>0||s.pendingLevel>0||reward!=RewardKind.None||flightLeft>0;
+    bool East=>Expanded&&player.Position.y>=Seam;
     void Tour(Shot type,Vector2 at,float time){
         shot=type;focus=at;tourLeft=time;held=false;
     }
-    void Grant(int slot,int amount){
+    void Grant(int slot,int amount)=>GrantAt(Pad(slot),amount);
+    void GrantAt(Vector2 origin,int amount){
         if(amount>0){
-            starOrigin=pads[slot];starsFlying=amount;starLeft=StarTime;
+            starOrigin=origin;starsFlying=amount;starLeft=StarTime;
             s.stars+=amount;
             if(s.claimed<e.goals.Length&&s.stars>=Goal){
                 s.pendingLevel=s.claimed+1;revealAge=0;
@@ -64,7 +65,7 @@ public sealed partial class SunnyBeach {
         void Complete(bool earned){
             if(!this||request!=videoRequest||!externalVideo)return;
             CloseReward();
-            if(earned)earnedReward();
+            if(earned){nextBreak=Time.realtimeSinceStartup+e.smart.skip_after_rewarded;earnedReward();}
             else Unavailable("Video tamamlanmadı");
         }
         try{ShowRewardedVideo(placement,Complete);}
@@ -86,14 +87,20 @@ public sealed partial class SunnyBeach {
     void ApplyStyle(){
         int plot=s.pendingDesign-1,slot=Slot(plot);
         s.pendingDesign=0;s.styles[plot]=preview;
-        s.rank[slot]++;
+        AccrueIncome();s.rank[slot]++;
         CloseReward();
         DirtVisual(plot);
         Grant(slot,e.stars[Band(Tier(plot),preview)]);
     }
-    void Claim(bool twice){
+    void Claim(bool twice,bool gems=false,bool earned=false){
         if(s.pendingLevel!=s.claimed+1||revealAge<Reveal||starLeft>0)return;
-        if(twice&&(!Application.isEditor||reward!=RewardKind.Double||adLeft>0))return;
+        if(twice){
+            if(e.money[s.claimed]<=0)return;
+            if(gems){
+                if(BeachLevel<4||s.gems<30||reward!=RewardKind.None)return;
+                s.gems-=30;
+            }else if(!earned&&(!Application.isEditor||reward!=RewardKind.Double||adLeft>0))return;
+        }
         int mult=twice?2:1;
         flightCash=e.money[s.claimed]*mult;flightTokens=e.tokens[s.claimed]*mult;
         s.cash+=flightCash;s.tokens+=flightTokens;
@@ -107,17 +114,25 @@ public sealed partial class SunnyBeach {
     bool rocket,offerLive,insideOffer;
     float offerLife,offerDelay,offerStill;
     void OfferAtGate(Vector2 p,Vector2 movement,float dt){
-        if(!Near(p,pads[Gate],.89f)){insideOffer=false;offerStill=0;return;}
+        if(!Near(p,Pad(offerGate),.89f)){insideOffer=false;offerStill=0;return;}
         if(movement.sqrMagnitude>=.01f){offerStill=0;return;}
         if(!insideOffer&&(offerStill+=dt)>=.54f){rocket=insideOffer=true;offerDelay=0;}
     }
     void FinishPreview(){
         if(!Application.isEditor||adLeft>0)return;
-        if(reward==RewardKind.Vip){CloseReward();AcceptVip();}
+        if(reward==RewardKind.Transfer){CloseReward();return;}
+        if(reward!=RewardKind.None)nextBreak=Time.realtimeSinceStartup+e.smart.skip_after_rewarded;
+        if(reward==RewardKind.Material){CloseReward();DeliverGate(false);}
+        else if(reward==RewardKind.Income){CloseReward();TakeIncome(false);}
+        else if(reward==RewardKind.Vip){CloseReward();AcceptVip();}
         else if(reward==RewardKind.Style)ConfirmStyle();
+        else if(reward==RewardKind.Treasure){CloseReward();ClaimTreasure();}
+        else if(reward==RewardKind.Crown){CloseReward();ApplyCrown(crownPlot);}
         else if(reward==RewardKind.Double)Claim(true);
+        else if(reward==RewardKind.Calendar){CloseReward();TakeDay(videoDay,true);}
+        else if(reward==RewardKind.Ride){CloseReward();StartRide();}
         else if(reward==RewardKind.Rocket&&rocket&&offerLive){
-            s.cash+=offers[PalmStart,0].cash*5;rocket=offerLive=false;CloseReward();Ping(cast.coin);Flush();
+            s.cash+=offers[offerGate+1,0].cash*5;rocket=offerLive=false;CloseReward();Ping(cast.coin);Flush();
         }
     }
     void CloseReward(){externalVideo=false;reward=RewardKind.None;adLeft=0;held=false;}
@@ -125,7 +140,7 @@ public sealed partial class SunnyBeach {
         designError-=dt;
         if(externalVideo)return true;
         if(reward!=RewardKind.None){adLeft-=Time.unscaledDeltaTime;return true;}
-        if(vipPanel)return true;
+        if(prompt!=BeachPrompt.None||ridePanel||treasurePanel||vipPanel||crownPlot>=0)return true;
         if(rocket){offerDelay-=dt;return true;}
         if(offerLive&&(offerLife-=dt)<=0)offerLive=false;
         starLeft=Mathf.Max(0,starLeft-dt);
@@ -136,19 +151,26 @@ public sealed partial class SunnyBeach {
         }
         if(flightLeft>0){
             flightLeft-=dt;
-            if(flightLeft<=0&&!Expanded)Tour(Shot.Gate,pads[Gate],1.85f);
+            if(flightLeft<=0&&!Expanded)Tour(Shot.Gate,Pad(Gate),1.85f);
+            else if(flightLeft<=0&&PriceOf(NextGate)>0)Tour(Shot.Gate,Pad(NextGate),1.85f);
             return true;
         }
         if(tourLeft>0){
+            RevealCoral(dt);
             tourLeft-=dt;
             if(tourLeft<=0)shot=Shot.Player;
             else if(shot!=Shot.Guest)return true;
         }
+        if(!Guided&&coralIntro){coralIntro=false;ShowPrompt(BeachPrompt.Welcome);return true;}
+        if(!Guided&&loaderIntro){loaderIntro=false;ShowPrompt(BeachPrompt.Loader);return true;}
         return false;
     }
     void Frame(float dt){
+        if(OnTour){TravelCamera();return;}
         AdvancePickups(dt);
+        AnimateDiscard(dt);
         DrawVipCash(dt);
+        AnimateTreasure(dt);
         // Use the scene camera's pitch and keep the original follow distance.
         lens.orthographic=false;
         float distance=Mathf.Sqrt(16f*16f+11f*11f);
@@ -162,7 +184,7 @@ public sealed partial class SunnyBeach {
         if(view==Shot.Bath&&tourLeft<=2.35f)view=Shot.Paper;
         if(s.pendingDesign>0)view=Shot.Design;
         if(view!=Shot.Player){
-            target=rocket?pads[Gate]:focus;
+            target=rocket?Pad(offerGate):focus;
             if(view==Shot.Design){
                 target=sites[s.pendingDesign-1]+Vector2.down*(Bar(s.pendingDesign-1)?.47f:1.29f);
 
@@ -203,10 +225,11 @@ public sealed partial class SunnyBeach {
                 doors[i].localRotation=Quaternion.RotateTowards(doors[i].localRotation,Quaternion.Euler(0,open?-95:0,0),540*dt);
             }
         }
-        RestockDisplay(dt);
         piles[DeskPile].Tick(s.desk,dt);
         piles[WestWcPile].Tick(s.wc,dt);
         if(Expanded)piles[EastWcPile].Tick(s.palmCash,dt);
+        if(CoralOpen){piles[CoralWcPile].Tick(s.coralCash,dt);piles[RecyclePile].Tick(Waste.cash,dt);}
+        for(int z=3;z<OpenZones;z++)piles[WingCash(z)].Tick(s.outerCash[z-3],dt);
         tide.position=new Vector3(0,Mathf.Sin(Time.time*1.6f)*.035f,0);
     }
 }

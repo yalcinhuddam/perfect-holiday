@@ -50,11 +50,13 @@ public sealed partial class SunnyBeach {
         }
     }
 
-    WorkRig managerWork,westWork,eastWork;
+    WorkRig managerWork,westWork,eastWork,coralWork;
     void PoseCleaning(){
         PoseWorker(player,job,ref managerWork);
         PoseWorker(helper,staffJob,ref westWork);
         PoseWorker(palmHelper,palmJob,ref eastWork);
+        PoseWorker(coralHelper,coralJob,ref coralWork);
+        for(int i=0;i<OpenZones-3;i++)PoseWorker(wingHelp[i],wingJob[i],ref wingMotion[i]);
     }
     void PoseWorker(HotelActor actor,int j,ref WorkRig rig){
         if(!actor)return;

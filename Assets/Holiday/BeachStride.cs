@@ -61,7 +61,7 @@ namespace HotelPlay
                 feet.ConnectInput(1, brisk, 0, 0);
                 // Keep the hands on the load and retain the guest's urgent pose,
                 // without letting either clip's short steps drive the legs.
-                pose = Motion(graph, role == HotelActor.Role.Player ?
+                pose = Motion(graph, role == HotelActor.Role.Player || role == HotelActor.Role.Supplier ?
                     Find(cast.playerMotion, "WalkingWithBox") : Find(cast.guestMotion, "WalkingPee"));
                 briskDuration = CycleDuration(brisk);
                 poseDuration = CycleDuration(pose);

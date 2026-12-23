@@ -11,22 +11,42 @@ public sealed partial class SunnyBeach {
         }
     }
     int ServiceIcon(int i){
-        if(i==Gate)return 5;
-        if(i==3||i==PalmStaff)return 24;
-        if(i==4||i==PalmWC)return 19;
+        if(i==Gate||PaperGate(i)||i==Ticket)return 5;
+        if(IsCleaner(i))return 24;
+        if(IsWC(i)||i==Supplier)return 19;
         if(i==5)return 3;
         return Bar(Plot(i))?21:23;
     }
     Mission InvestTask(int slot){
         int cost=PriceOf(slot);
-        string label=slot==Gate?"Köprüyü aç":UpgradeTitle(slot)+(s.rank[slot]>0?" geliştir":slot==3||slot==5||slot==PalmStaff?" al":" aç");
-        return new(label,ServiceIcon(slot),pads[slot],s.paid[slot],cost);
+        if((IsCleaner(slot)||slot==5||slot==Supplier)&&s.rank[slot]>0)
+            return new(UpgradeTitle(slot),ServiceIcon(slot),Pad(slot),s.paid[slot],cost);
+        string label=slot==Gate?"Palm Beach’i aç":UpgradeTitle(slot)+(s.rank[slot]>0?" geliştir":IsCleaner(slot)||slot==5||slot==Supplier?" al":" aç");
+        return new(label,ServiceIcon(slot),Pad(slot),s.paid[slot],cost);
     }
     Mission CurrentTask(){
+        if(CoralOpen){
+            if(s.trip.carry)return new("Seyahat",5,TravelTarget);
+            if(Waste.held>0)return new("Atıkları dönüştür",19,RecycleDrop);
+            if(Waste.cash>0)return new("Geri dönüşüm ödülünü al",1,RecycleCash);
+            int z=FirstBagZone();
+            if(z>=0&&CanTakeBag)return new("Torbayı al",19,WasteSpot(z));
+            if(s.trip.delivered==5||ReadyForBag&&HandsFree)return new("Seyahat",5,TravelTarget);
+        }
+        if(towelGuest!=null)return new(s.holdingTowel?"Havluyu götür":s.rolls>0?"Ruloları depoya bırak":"Havlu al",4,TowelGoal);
         if(s.served==0)return new("İlk misafiri karşıla",3,desk);
-        for(int i=0;i<Count;i++)if(inUse[i]&&s.stock[i]==0)
+        for(int i=0;i<Count;i++)if(!ege&&inUse[i]&&s.stock[i]==0)
             return s.rolls==0?new("Depodan rulo al",19,depot):new("WC’ye rulo götür",19,PaperDrop(i));
-        if(Expanded&&Tier(3)==0&&!East&&s.cash>=PriceOf(PalmStart)-s.paid[PalmStart])return new("Palm Beach’e geç",5,new(Span/2+.8f,-1.8f));
+        if(PriceOf(CoralGate)>0&&s.cash+s.paid[CoralGate]>=PriceOf(CoralGate)){
+            if(RollsDue>0&&s.rolls==0&&DepotOpen)return new("Rulo al",19,depot);
+            return InvestTask(CoralGate);
+        }
+        if(CoralOpen&&PriceOf(NextGate)>0&&s.cash+s.paid[NextGate]>=PriceOf(NextGate)){
+            if(RollsDue>0&&s.rolls==0&&DepotOpen)return new("Rulo al",19,depot);
+            return InvestTask(NextGate);
+        }
+        if(CoralOpen&&Tier(6)==0&&s.cash>0)return InvestTask(CoralStart);
+        if(Expanded&&Tier(3)==0&&!East&&s.cash>=PriceOf(PalmStart)-s.paid[PalmStart])return new("Palm Beach’e geç",5,new(0,Seam+1));
         if(invest>=0&&PriceOf(invest)>0)return InvestTask(invest);
         if(s.award&&!Expanded&&PriceOf(Gate)>0&&s.cash>=PriceOf(Gate)-s.paid[Gate])return InvestTask(Gate);
         if(East&&Tier(3)==0&&PriceOf(PalmStart)>0&&s.cash>0)return InvestTask(PalmStart);
@@ -37,9 +57,9 @@ public sealed partial class SunnyBeach {
         }
         if(s.completed==0&&s.desk>0)return new("Gişe gelirini al",1,bank);
         if(s.completed==0&&occupied[0])return new("Misafiri takip et",23,sites[0]);
-        int start=East?PalmStart:0,end=East?ids.Length:Gate+1;
         int next=-1;
-        for(int i=start;i<end;i++){
+        for(int i=0;i<ids.Length;i++){
+            if(RegionOf(i)!=Region)continue;
             int cost=PriceOf(i);
             if(cost<=0)continue;
             if(next<0||s.rank[i]<s.rank[next])next=i;
@@ -48,6 +68,7 @@ public sealed partial class SunnyBeach {
         if(next>=0&&s.cash>=PriceOf(next)-s.paid[next])return InvestTask(next);
         for(int i=0;i<Count;i++)if(s.tips[i]>0)return new("Bahşişi al",1,Tip(i));
         if(s.desk>0)return new("Gişe gelirini al",1,bank);
+        if(s.coralCash>0)return new("WC gelirini al",1,WcPay(2));
         if(s.wc>0||s.palmCash>0)return new("WC gelirini al",1,WcPay(s.wc>0?0:1));
         if(!clerk&&Available()>=0)return new("Misafir karşıla",3,desk);
         if(next>=0)return InvestTask(next);
@@ -64,10 +85,22 @@ public sealed partial class SunnyBeach {
         NumberLine(Box(p.x+18,p.y-1,55,32),Digits(remaining),Face.Price);
     }
     bool OnBeach(Vector2 p,float margin=18)=>p.x>coast.x+margin&&p.x<coast.xMax-margin&&p.y>coast.y+108&&!Grow(MenuBox,margin).Contains(p)&&p.y<coast.yMax-(HudStage==2?122:32);
+    Vector2 GuideWaypoint(Vector2 playerPos,Vector2 target){
+        // Both recycling pads are in the lobby. Enter their alcove from the desk aisle.
+        bool recycle=target==RecycleDrop||target==RecycleCash;
+        if(CoralOpen&&(Abs(playerPos.x)>18||Abs(target.x)>12&&!recycle))
+            return RouteGuide(playerPos,target);
+        int region=RegionAt(playerPos);
+        if(CoralOpen&&(target.y>=Seam+Span)!=(region==2)&&Abs(playerPos.y-Seam-Span)>1.5f)
+            return new(0,Seam+Span+(region==2?-1:1));
+        if(Expanded&&(target.y>=Seam)!=(region>0)&&Abs(playerPos.y-Seam)>1.5f)
+            return new(0,Seam+(region>0?-1:1));
+        if(recycle&&playerPos.y>-.8f)return new(-7.5f,RecycleDrop.y);
+        return target;
+    }
     void Guide(Vector2 target){
         Vector2 playerPos=player.Position;
-        if(Expanded&&(target.x>Span/2)!=East&&Abs(playerPos.x-(East?Span:0))<5.9f)
-            target=new(East?Span-6:6,-1.8f);
+        target=GuideWaypoint(playerPos,target);
         Vector2 at=Project(target,.25f);
         Vector2 p=Project(playerPos,.25f);
         Vector2 d=at-p;
@@ -84,23 +117,51 @@ public sealed partial class SunnyBeach {
     }
 
     void PlotMarks(Mission task){
+        if(Expanded&&!CoralOpen&&PriceOf(CoralGate)==0){
+            var point=Project(Pad(CoralGate),.26f);
+            if(OnBeach(point)){
+                Pill(Box(point.x,point.y,194,37),DeepSea,17);
+                Caption(Box(point.x,point.y,188,33),"Mercan • "+e.goals[1]+" yıldız",18,Milk);
+            }
+        }
         for(int i=0;i<ids.Length;i++){
             int cost=PriceOf(i);
             if(cost<=0)continue;
-            Vector2 p=Project(pads[i],.06f);
+            Vector2 p=Project(Pad(i),.06f);
             if(!OnBeach(p,0))continue;
-            bool close=Near(player.Position,pads[i],2.85f);
-            bool selected=guideUntil>Time.time&&(route??task.point)==pads[i];
+            bool close=Near(player.Position,Pad(i),2.85f);
+            bool selected=guideUntil>Time.time&&(route??task.point)==Pad(i);
             // Keep passive upgrades off the furniture. The price reappears on approach.
-            if(s.rank[i]>0&&!close&&!selected&&task.point!=pads[i]&&s.paid[i]==0)continue;
+            if(s.rank[i]>0&&!close&&!selected&&task.point!=Pad(i)&&s.paid[i]==0)continue;
             // Keep the price and corners at the same world point used by Invest.
             float radius=Reach(i,s.rank[i]>0);
-            float scale=Abs(Project(pads[i]+Vector2.right*radius,.06f).x-p.x)/60f;
+            float scale=Abs(Project(Pad(i)+Vector2.right*radius,.06f).x-p.x)/60f;
             var old=GUI.matrix;
             GUIUtility.ScaleAroundPivot(Vector2.one*scale,p);
             PriceTag(p,cost-s.paid[i]);
             if(s.paid[i]>0)Pill(new(p.x-40,p.y+21,80f*s.paid[i]/cost,5),Ocean,3);
-            if(invest==i||Near(player.Position,pads[i],radius))Caption(Box(p.x,p.y+60,145,28),UpgradeTitle(i),16,HudNavy,2,Milk);
+            if(PaperGate(i)){
+                Pill(Box(p.x,p.y+63,224,35),DeepSea,15);
+                Caption(Box(p.x,p.y+63,216,33),names[i]+" • "+s.gatePaper+"/"+offers[i,0].count+" rulo",20,Milk);
+            }else if(i==Supplier){
+                Pill(Box(p.x,p.y+62,204,32),DeepSea,13);
+                int costCandy=CandyDue(i);
+                Caption(Box(p.x,p.y+62,198,28),SupplyTitle()+(costCandy>0?" • "+costCandy+" şeker":""),costCandy>0?14:17,Milk);
+            }else if(IsCleaner(i)&&s.rank[i]==0&&CandyDue(i)>0){
+                Pill(Box(p.x,p.y+62,180,32),DeepSea,14);
+                Caption(Box(p.x,p.y+62,174,30),"Eylül • "+CandyDue(i)+" şeker",17,Milk);
+            }else if(IsCleaner(i)&&s.rank[i]>0){
+                // Show the benefit on approach, before the automatic payment starts.
+                var benefit=CleanerBenefit(s.rank[i]);
+                int sweets=CandyDue(i);
+                string title="Eylül • Kademe "+(s.rank[i]+1)+(sweets>0?" • "+sweets+" şeker":"");
+                var panel=Box(p.x,p.y+81,208,76);
+                Pill(panel,DeepSea,15);
+                Caption(Box(p.x,p.y+57,196,22),title,17,Yellow);
+                Caption(Box(p.x,p.y+80,196,22),benefit.walk,17,Milk);
+                Caption(Box(p.x,p.y+102,196,22),benefit.cleaning,17,Milk);
+            }else if(invest==i||Near(player.Position,Pad(i),radius))
+                Caption(Box(p.x,p.y+60,145,28),UpgradeTitle(i),16,HudNavy,2,Milk);
             GUI.matrix=old;
         }
     }
@@ -175,11 +236,11 @@ public sealed partial class SunnyBeach {
             Vector2 wc=Project(PaperDrop(i),.06f);
             if(HudStage>0&&Grow(CompassBox,22).Contains(wc))wc.y=CompassBox.y-27;
             if(s.stock[i]==0)StatusIcon(wc,19);
-            else if(OnBeach(wc)&&Near(player.Position,PaperDrop(i),3.4f))NumberLine(Box(wc.x,wc.y,51,25),s.stock[i]+"/"+cast.economy.customersPerToiletPaperPack,Face.Stars);
+            else if(toCabins[i].left<=0&&OnBeach(wc)&&Near(player.Position,PaperDrop(i),3.4f))NumberLine(Box(wc.x,wc.y,51,25),s.stock[i]+"/"+cast.economy.customersPerToiletPaperPack,Face.Stars);
         }
-        if(s.rank[4]>0){
+        if(DepotOpen){
             var rack=Project(depot,.6f);
-            if(OnBeach(rack,41))Caption(Box(rack.x,rack.y,78,24),"Rulo "+s.rolls+"/3",17,HudNavy,2,Milk);
+            if(OnBeach(rack,41))Caption(Box(rack.x,rack.y,78,24),"Rulo "+s.rolls+"/"+CarryLimit,17,HudNavy,2,Milk);
         }
     }
     void MoveHelp(){
@@ -201,24 +262,37 @@ public sealed partial class SunnyBeach {
         if(Event.current.type!=EventType.Repaint)return;
         if(!Guided){
             PlotMarks(m);
+            CrownMarks();
             WorkMarks();
-            if(offerLive&&!East&&rocketArt){
-                var pos=Project(pads[Gate],1.2f);
+            RecycleMarks();
+            TowelMarks();
+            BinProgress();
+            EventMarks();
+            if(offerLive&&RegionOf(offerGate)==Region&&rocketArt){
+                var pos=Project(Pad(offerGate),1.2f);
                 Art(Box(pos.x,pos.y,55,55),rocketArt,79,179,155,181);
             }
-            if(s.served==0||service>0&&!clerk){
+            if(s.served==0||counters[0].timer>0&&!clerk){
                 var b=Project(desk+Vector2.down*.89f,.53f)+new Vector2(1,4);
                 SpriteRegion(Box(Round(b.x),Round(b.y),168,82),173,604,168,82);
-                if(service>0)Pill(new(b.x-54,b.y+32,108*Clamp01(service),7),Ocean,4);
+                if(counters[0].timer>0)Pill(new(b.x-54,b.y+32,108*Clamp01(counters[0].timer),7),Ocean,4);
                 SpriteRegion(new(Round(b.x)-21,Round(b.y)-66,36,32),235,580,36,32);
             }
-            if(guideUntil>Time.time)Guide(route??m.point);
-            else if(Expanded&&!East&&Tier(3)==0&&m.icon==5){
-                Vector2 bridge=Project(new Vector2(5.92f,-1.8f),.26f);
-                if(bridge.x>coast.center.x+135)
-                    SpriteRegion(Box(Round(Min(coast.xMax-111,bridge.x-76)),Round(bridge.y)-53,48,27),1401,515,48,27);
-                else Guide(m.point);
+            if(clerk)for(int i=0;i<Lanes;i++){
+                var lane=counters[i];
+                var b=Project(Line(0,i),1.32f);
+                if(lane.timer<=0||!OnBeach(b,34))continue;
+                float width=Min(61,Abs(Project(Line(0,i)+Vector2.right,1.32f).x-b.x)*1.12f);
+                Pill(Box(b.x,b.y,width+6,14),Milk,7);
+                Pill(Box(b.x,b.y,width,9),HudNavy,5);
+                float fill=width*Clamp01(lane.Progress(DeskSeconds));
+                Pill(new(b.x-width/2,b.y-4.5f,fill,9),Ocean,Min(4,fill/2));
             }
+            if(guideUntil>Time.time)Guide(route??m.point);
+            else if(CoralOpen&&Waste.held>0&&!OnBeach(Project(RecycleDrop,2.4f),25))Guide(RecycleDrop);
+            else if(s.trip.carry||s.trip.delivered==5)return;
+            else if(towelGuest!=null)Guide(TowelGoal);
+            else if(Expanded&&!East&&Tier(3)==0&&m.icon==5)Guide(m.point);
         }
         var marker=Project(player.Position,2.425f);
         SpriteRegion(Box(Round(marker.x)+1,Round(marker.y),32,26),240,472,32,26);

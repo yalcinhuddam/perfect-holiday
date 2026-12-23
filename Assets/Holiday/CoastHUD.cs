@@ -4,7 +4,7 @@ using static UnityEngine.Mathf;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     // These are views of the existing save. No separate level, unlock or reward state.
-    enum HudPage { None, Menu, Map, Services, Team, Goals, Chest }
+    enum HudPage { None, Menu, Map, Services, Team, Goals, Chest, Learn, Skills, Bronze, Rewards, Income }
     HudPage hudPage;
     int HudStage => Expanded ? 2 : s.rank[2]>0 ? 1 : 0;
     int viewedGoal=-1;
@@ -182,7 +182,6 @@ public sealed partial class SunnyBeach {
     // The mockup uses a 510-unit portrait artboard. Wide screens keep the dock centered.
     Rect coast;
     Vector2 StarPoint=>new(coast.x+53,coast.y+48);
-    Vector2 CashPoint=>new(coast.xMax-165,coast.y+50);
     void LayoutCoast(){
         Rect safe=Screen.safeArea;
         if(safe.width<=0||safe.height<=0)safe=new Rect(0,0,Screen.width,Screen.height);
@@ -199,6 +198,8 @@ public sealed partial class SunnyBeach {
     bool HudHit(Vector2 input){
         LayoutCoast();
         Vector2 p=new(input.x/ui,h-input.y/ui);
+        if(s.trip.away)return islandMap||!s.trip.welcomed||p.y>=coast.yMax-110;
+        if(CoralOpen&&TripBadge.Contains(p))return true;
         if(VipWaiting&&VipHudBox.Contains(p))return true;
         if(MenuBox.Contains(p)||p.y<coast.y+85)return true;
         if(HudStage<2&&CoveBox.Contains(p)||HudStage>0&&CompassBox.Contains(p))return true;
@@ -206,11 +207,12 @@ public sealed partial class SunnyBeach {
     }
     static bool Tap(Rect r)=>GUI.Button(r,GUIContent.none,GUIStyle.none);
     void OpenHud(HudPage page){
+        if(hudPage==HudPage.Learn){s.sawSkills=true;Store();}
         hudPage=page;pause=page!=HudPage.None;held=false;
         if(page==HudPage.Chest||page==HudPage.Goals)viewedGoal=s.claimed;
     }
     void Navigate(Vector2? to=null){
-        route=to;guideUntil=Time.time+7;
+        route=to;guideUntil=Time.time+(to.HasValue?Max(7,Vector2.Distance(player.Position,to.Value)/3+4):7);
         OpenHud(HudPage.None);
     }
     void Header(){
@@ -222,15 +224,11 @@ public sealed partial class SunnyBeach {
             Icon(0,new(x+7,y+5,91,84));
             NumberLine(Box(x+53,y+53,42,39),(s.claimed+1).ToString(),Face.Level);
         }
-        if(East)Caption(new(x+92,y+13,173,36),"PALM BEACH",24,Color.white,3,HudNavy);
+        if(Region>=3)Caption(new(x+92,y+13,173,36),names[WingGate(Region)].ToUpperInvariant(),21,Color.white,3,HudNavy);
+        else if(East)Caption(new(x+92,y+13,173,36),Region==2?"MERCAN KOYU":"PALM BEACH",Region==2?21:24,Color.white,3,HudNavy);
         else SpriteRegion(new(x+100,y+17,163,29),100,68,163,29);
         StarMeter(new(x+92,y+47,174,30));
-        float right=coast.xMax;
-        Pill(new(right-216,y+33,101,41),HudShadow,21);
-        Pill(new(right-104,y+33,95,41),HudShadow,21);
-        SpriteRegion(new(right-231,y+23,225,54),279,74,225,54);
-        NumberLine(Box(right-151.5f,y+48.5f,56,39),Digits(ShownCash),Face.Balance);
-        NumberLine(Box(right-41,y+48.5f,43,39),Digits(s.gems),Face.Balance,true);
+        DrawWallet();
     }
     void MenuShortcut(){
         var menu=MenuBox;
@@ -265,9 +263,12 @@ public sealed partial class SunnyBeach {
         for(int k=0;k<5;k++){
             float x=DockBox.center.x+(k-2)*91,y=DockBox.center.y;
 
+            if(k==3&&CanImprove){
+                PrizeAlarm(x+26,y-26);
+            }
             if(!pause&&Tap(Box(x,y,90,88))){
                 if(k==2)guideUntil=0;
-                OpenHud(DockPages[k]);
+                OpenHud(k==3&&SkillsOpen?HudPage.Skills:DockPages[k]);
             }
         }
     }
@@ -288,35 +289,78 @@ public sealed partial class SunnyBeach {
             LineAt(-130,name,30);
         }
         switch(hudPage){
+            case HudPage.Learn:
+            case HudPage.Skills:
+            case HudPage.Bronze:
+                SkillCard(x,y);
+                if(hudPage==HudPage.Bronze||!pause)return;
+                break;
             case HudPage.Menu:
                 Title(10,"My Perfect Holiday");
-                LineAt(-68,s.served+" misafir     "+s.completed+" hazırlık");
-                LineAt(-21,s.tokens+" jeton     "+s.stars+" yıldız");
-                if(HudButton(y+61,s.muted?"Sesi aç":"Sesi kapat")){
+                LineAt(-85,s.served+" misafir     "+s.completed+" hazırlık");
+                if(HudButton(y-30,"Ödüller  •  "+s.tokens+" jeton"))OpenRewards(PrizeTab.Fund);
+                if(HudButton(y+35,"Ekibim"))OpenHud(HudPage.Team);
+                if(HudButton(y+101,s.muted?"Sesi aç":"Sesi kapat")){
                     s.muted=!s.muted;audioFx.mute=s.muted;Store();
                 }
                 break;
             case HudPage.Map:
                 Title(6,"Koy haritası");
-                LineAt(-73,East?"Palm Beach’tesin":"Sunny Beach’tesin");
-                if(HudButton(y-12,"Sunny Beach • Gişe"))Navigate(desk);
+                if(CoralOpen){
+                    for(int z=0;z<8;z++){
+                        bool station=z==7;
+                        int gate=z<3||station?-1:WingGate(z);
+                        bool open=station||z<OpenZones;
+                        string title=station?"Servis • "+s.trip.delivered+"/5":z==0?"Sunny Beach":z==1?"Palm Beach":z==2?"Mercan Koyu":names[gate];
+                        if(!open)title+=" • "+e.goals[z-1]+" yıldız";
+                        var row=Box(x+(z%2==0?-91:91),y-78+z/2*49,175,42);
+                        HudGloss(row,open?Ocean:DeepSea,15);
+                        Caption(row,title,open?18:14,Milk);
+                        if(Tap(row)&&(open||z==OpenZones))
+                            Navigate(station?LoadPoint:open?(z==0?desk:Pad(Slot(3*z))):Pad(gate));
+                    }
+                    if(HudButton(y+118,"Pasif gelir   "+Digits((int)s.passive)+" / 5.000 $",true))OpenHud(HudPage.Income);
+                    break;
+                }
+                if(HudButton(y-72,"Sunny Beach • Gişe"))Navigate(desk);
                 if(Expanded){
-                    if(HudButton(y+58,"Palm Beach • Loca"))Navigate(pads[PalmStart]);
+                    if(HudButton(y-11,"Palm Beach • Loca"))Navigate(Pad(PalmStart));
                 }else if(PriceOf(Gate)>0){
-                    if(HudButton(y+58,"Köprüyü aç   "+Digits(PriceOf(Gate)-s.paid[Gate])+" $"))Navigate(pads[Gate]);
-                }else LineAt(58,"Palm Beach için "+e.goals[0]+" yıldız topla");
+                    if(HudButton(y-11,"Palm Beach’i aç   "+Digits(PriceOf(Gate)-s.paid[Gate])+" $"))Navigate(Pad(Gate));
+                }else LineAt(-11,"Palm Beach için "+e.goals[0]+" yıldız topla");
+                if(PriceOf(CoralGate)>0){
+                    if(HudButton(y+50,"Mercan • "+Digits(PriceOf(CoralGate)-s.paid[CoralGate])+" $ + "+RollsDue+" rulo"))Navigate(Pad(CoralGate));
+                }else LineAt(50,"Mercan Koyu için "+e.goals[1]+" yıldız topla",19);
+                if(HudButton(y+111,"Pasif gelir   "+Digits((int)s.passive)+" / 5.000 $",true))OpenHud(HudPage.Income);
+                break;
+            case HudPage.Income:
+                Title(1,"Pasif gelir");
+                IncomePage(x,y);
                 break;
             case HudPage.Services:
                 Title(9,"Geliştirmeler");
                 int count=0;
-                for(int i=East?PalmStart:0;i<(East?ids.Length:Gate);i++){
+                for(int i=0;i<ids.Length;i++){
+                    if(i==Gate||PaperGate(i)||RegionOf(i)!=Region)continue;
                     int price=PriceOf(i);
                     if(price<=0)continue;
                     var r=Box(x+(count%2==0?-89:89),y-57+count/2*75,170,65);
                     HudGloss(r,DeepSea,16);
-                    Caption(Box(r.center.x,r.y+18,158,25),UpgradeTitle(i),19,Milk);
-                    Caption(Box(r.center.x,r.y+44,150,25),Digits(price-s.paid[i])+" $",18,Yellow);
-                    if(Tap(r))Navigate(pads[i]);
+                    string due=Digits(price-s.paid[i])+" $";
+                    if(i==Supplier&&CandyDue(i)>0)due+=" + "+CandyDue(i)+" şeker";
+                    if(IsCleaner(i)&&s.rank[i]==0&&CandyDue(i)>0)due+=" + "+CandyDue(i)+" şeker";
+                    if(IsCleaner(i)&&s.rank[i]>0){
+                        int sweets=CandyDue(i);
+                        if(sweets>0)due+=" + "+sweets+" şeker";
+                        var benefit=CleanerBenefit(s.rank[i]);
+                        Caption(Box(r.center.x,r.y+13,158,21),"Eylül "+(s.rank[i]+1)+" • "+due,16,Yellow);
+                        Caption(Box(r.center.x,r.y+33,158,20),benefit.walk,15,Milk);
+                        Caption(Box(r.center.x,r.y+51,158,20),benefit.cleaning,15,Milk);
+                    }else{
+                        Caption(Box(r.center.x,r.y+18,158,25),UpgradeTitle(i),i==Supplier?15:19,Milk);
+                        Caption(Box(r.center.x,r.y+44,150,25),due,18,Yellow);
+                    }
+                    if(Tap(r))Navigate(Pad(i));
                     count++;
                 }
                 if(count==0)LineAt(0,"Açık geliştirme yok");
@@ -324,10 +368,43 @@ public sealed partial class SunnyBeach {
                 break;
             case HudPage.Team:
                 Title(11,"Ekibim");
-                LineAt(-71,s.served+" misafir     "+s.completed+" hazırlık");
-                LineAt(-21,"Gişe     "+(clerk?"Maya":"Sen"));
-                LineAt(26,"Sunny Beach     "+(helper?"Eylül  •  "+s.rank[3]:"Sen"));
-                LineAt(73,"Palm Beach     "+(palmHelper?"Eylül  •  "+s.rank[PalmStaff]:"Sen"));
+                if(SkillsOpen){
+                    if(HudButton(y-83,"Karakter • Seviye "+(s.skill+1)))OpenHud(HudPage.Skills);
+                }else LineAt(-82,"Karakter geliştirme "+e.goals[1]+" yıldızda açılır",18);
+                LineAt(-52,Lanes==2?"2 gişeci • 2 sıra":clerk?"Gişe • Maya":"Gişe • Sen",19);
+                if(Expanded){
+                    int rank=s.rank[Supplier];
+                    string supply=LoaderActive?"Ege • Çift hız ve WC geliri":rank==0?"Ege • Tedarikçi":($"Ege {rank} • {SupplyStats(rank).capacity} rulo • {SupplyStats(rank).speed:0.##} m/sn").Replace('.',',');
+                    LineAt(-27,supply,17);
+                }
+                if(CoralOpen){
+                    if(HudButton(y+13,LoaderActive?"Ege ×2 • "+(s.loaderEnd-RewardNow)+" sn":"Ege’yi hızlandır")){
+                        OpenHud(HudPage.None);ShowPrompt(BeachPrompt.Loader);
+                    }
+                    if(Region>=3)CleanerRow(WC(Region)-1,names[WingGate(Region)],75);
+                    else CleanerRow(Region==2?CoralStaff:Region==1?PalmStaff:3,Region==2?"Mercan Koyu":Region==1?"Palm Beach":"Sunny Beach",75);
+                }else{
+                CleanerRow(3,"Sunny Beach",0);
+                if(Expanded)CleanerRow(PalmStaff,"Palm Beach",88);
+                else LineAt(94,"Palm Beach kilitli",18);
+                }
+                void CleanerRow(int slot,string beach,float dy){
+                    int rank=s.rank[slot];
+                    LineAt(dy,beach+"  •  "+(rank==0?"Sen":"Eylül "+rank+"/"+CleanerRanks),20);
+                    if(rank==0)return;
+                    var stats=CleanerStats(rank);
+                    LineAt(dy+25,($"Yürüme {stats.speed:F2} m/sn   •   Temizlik {stats.seconds:F2} sn").Replace('.',','),16);
+                    if(rank>=CleanerRanks){LineAt(dy+48,"En yüksek kademe",16);return;}
+                    if(PriceOf(slot)>0){
+                        var benefit=CleanerBenefit(rank);
+                        LineAt(dy+48,benefit.walk+"   •   "+benefit.cleaning,16);
+                    }else{
+                        string need=slot>=Outer?"önceki personeli geliştir":slot==CoralStaff?(rank==1?"Ege’yi 2. kademeye yükselt":rank==2?"Otoparkı aç":"Vale al"):slot==3
+                            ?rank==1?"İlk şezlongu 2. kademeye yükselt":rank==2?"Maya’yı işe al":"Sahil barını 3. kademeye yükselt"
+                            :rank==1?"Palm Beach WC’sini aç":rank==2?"İkinci gişe görevlisini işe al":"Bölge 3’te ilk alanı 3. kademeye yükselt";
+                        LineAt(dy+48,(rank+1)+". kademe için "+need,15);
+                    }
+                }
                 break;
             case HudPage.Goals:
                 Title(12,"Yıldız hedefleri");
@@ -356,22 +433,28 @@ public sealed partial class SunnyBeach {
         var old=GUI.matrix;
         LayoutCoast();
         GUI.matrix=Matrix4x4.Scale(new(ui,ui,1));
+        if(OnTour){JourneyOverlay();GUI.matrix=old;return;}
         if(!Modal){
+            ShuttleHud();
             if(!pause&&Event.current.type==EventType.Repaint)SceneMarks(CurrentTask());
             MenuShortcut();
             Navigation();
-            if(!pause)VipHud();
+            if(!pause){VipHud();RideCounter();}
         }
-        if(!Modal||flightLeft>0||starLeft>0){
+        if(!Modal||flightLeft>0||starLeft>0||prompt==BeachPrompt.Recycling){
             Header();
+            RewardShortcut();
             DrawFlights();
+            TreasureBurst();
         }
-        if(Modal){
+        if(treasurePanel&&reward==RewardKind.None)TreasureOffer();
+        else if(Modal){
             ui=Min(Screen.width/390f,Screen.height/710f);
             w=Screen.width/ui;h=Screen.height/ui;
             GUI.matrix=Matrix4x4.Scale(new(ui,ui,1));
             Panel();
-        }else if(pause)DetailPage();
+        }else if(pause&&hudPage==HudPage.Rewards)RewardPanel();
+        else if(pause)DetailPage();
         GUI.matrix=old;
     }
 }

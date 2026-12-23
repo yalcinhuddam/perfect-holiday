@@ -2,9 +2,10 @@ using UnityEngine;
 using static UnityEngine.Mathf;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
-    readonly Transform[] rest=new Transform[6],buildings=new Transform[12],doors=new Transform[6],props=new Transform[18];
-    readonly GameObject[] rolls=new GameObject[3],drink=new GameObject[6];
-    readonly Animator[] pour=new Animator[6];
+    readonly Transform[] rest=new Transform[PlotCount],buildings=new Transform[ids.Length],doors=new Transform[PlotCount],props=new Transform[PlotCount*3];
+    GameObject[] rolls;
+    readonly GameObject[] drink=new GameObject[PlotCount];
+    readonly Animator[] pour=new Animator[PlotCount];
     Transform tide;
     void MakeBeach(){
         var ground=Node(transform,"Sunny Beach",Vector3.zero);
@@ -13,31 +14,16 @@ public sealed partial class SunnyBeach {
         Landscape(ground,false);
         Pier(ground);
         for(int j=0;j<5;j++)Revenue(ground,j,j<3?Tip(j):j==3?bank:WcPay(0));
-        Welcome(Node(ground,"Welcome",P(0,0,CounterZ)));
+        Welcome(Node(ground,"Welcome",P(CounterX,0,CounterZ)),counters[0]);
         var bones=player.GetComponentsInChildren<Transform>();
         leftPalm=System.Array.Find(bones,t=>t.name=="LeftHand");
         rightPalm=System.Array.Find(bones,t=>t.name=="RightHand");
-        for(int i=0;i<3;i++){
-            var roll=Node(player.transform,"Paper roll",new(0,.735f+.175f*i,.43f));
-            var f=new Forms();
-            f.Disc(0,0,0,.23f,.172f,Ice);
-            f.Disc(0,.087f,0,.075f,.006f,Wood);
-            Finish(f,roll);
-            rolls[i]=roll.gameObject;
-        }
-        foreach(var go in rolls)go.SetActive(false);
+        MakeStack();
     }
     void OpenPalm(){
-        var sand=Node(transform,"Palm Beach",P(Span,0,0));
+        var sand=Node(transform,"Palm Beach",V(Offset(1)));
         ShowEastShore();
         Landscape(sand,true);
-        var bridge=Node(transform,"Boardwalk",P(Span/2,0,-1.8f));
-        var f=new Forms();
-        for(int k=-6;k<=6;k++){
-            f.B(k*.36f,.01f,0,.355f,.15f,2.2f,k%2==0?Oak:"e19b59",.032f,Plank);
-            if(k%3==0)for(int side=-1;side<=1;side+=2)Bollard(f,k*.36f,side);
-        }
-        Finish(f,bridge);
         for(int i=3;i<=6;i++)Revenue(sand,i+2,(i==6?WcPay(1):Tip(i))-Offset(1));
     }
     void Refresh(int slot){
@@ -45,9 +31,12 @@ public sealed partial class SunnyBeach {
         int n=s.rank[slot];
         bool previewing=i>=0&&s.pendingDesign==i+1;
         if(previewing)n++;
-        if(slot==3&&helper||slot==5&&clerk||slot==PalmStaff&&palmHelper)return;
+        if(slot==Supplier){if(n>0)OpenSupplier();return;}
+        if(slot==5&&n>0){OpenDesk();return;}
+        if(slot>=Outer&&IsCleaner(slot)&&wingHelp[Wing(slot)-3])return;
+        if(slot==3&&helper||slot==PalmStaff&&palmHelper||slot==CoralStaff&&coralHelper)return;
         if(buildings[slot]){buildings[slot].gameObject.SetActive(false);Destroy(buildings[slot].gameObject);}
-        Vector2 anchor=i>=0?sites[i]:pads[slot];
+        Vector2 anchor=i>=0?sites[i]:Pad(slot);
         var r=buildings[slot]=Node(transform,n==0?"Plot":names[slot],V(anchor));
         if(n==0){
             if(i>=0)PlotStakes(r);
@@ -58,18 +47,19 @@ public sealed partial class SunnyBeach {
             if(Bar(i))SetBar(r,i,n,style);
             else SetLounger(r,i,n,style);
         }
-        if(slot==3||slot==PalmStaff){
+        if(IsCleaner(slot)){
             var uniform=Resources.Load<GameObject>("Eylul");
-            var attendant=Actor(uniform?uniform:cast.cleaner,pads[slot],HotelActor.Role.Cleaner);
+            var attendant=Actor(uniform?uniform:cast.cleaner,staffWait[RegionOf(slot)],HotelActor.Role.Cleaner);
             if(uniform){
                 var shoes=attendant.GetComponentInChildren<SlideContact>();
                 shoes.surfaceHeight=DeckHeight;
             }
             if(slot==3)helper=attendant;
-            else palmHelper=attendant;
+            else if(slot==PalmStaff)palmHelper=attendant;
+            else if(slot==CoralStaff)coralHelper=attendant;
+            else wingHelp[Wing(slot)-3]=attendant;
         }
-        if(slot==5)OpenDesk();
-        if(slot==4||slot==PalmWC)InstallFacilities(r,slot==4?0:3);
+        if(IsWC(slot))InstallFacilities(r,RegionOf(slot)*3);
     }
 
     // Match the circular and rectangular plinths used by both catalogues.
@@ -86,8 +76,8 @@ public sealed partial class SunnyBeach {
 
     Transform leftPalm,rightPalm;
     void LateUpdate(){
-        if(s!=null){PoseBars();PoseDesk();PoseCleaning();}
-        if(!leftPalm||!rightPalm||!rolls[0]||!rolls[0].activeSelf)return;
+        if(s!=null){PoseLuggage();PoseRecycling();PoseBars();PoseDesk();PoseCleaning();PoseSupplier();PoseRide();}
+        if(!leftPalm||!rightPalm||!rolls[0]||(!rolls[0].activeSelf&&!(carriedTowel&&carriedTowel.gameObject.activeSelf)))return;
         // Follow the original carry pose without overriding either hand's animation.
         Vector3 center=player.transform.InverseTransformPoint((leftPalm.position+rightPalm.position)*.5f);
         // Keep carried rolls clear of the working hands.
@@ -95,12 +85,19 @@ public sealed partial class SunnyBeach {
         else center.x=Mathf.Clamp(center.x,-.11f,.11f);
         center.y=Mathf.Clamp(center.y-.065f,.68f,.82f);
         if(job<0)center.z=Mathf.Clamp(center.z+.115f,.415f,.78f);
-        for(int i=0;i<rolls.Length;i++)rolls[i].transform.localPosition=center+Vector3.up*(.175f*i);
+        if(Mounted)center=player.transform.InverseTransformPoint((leftPalm.position+rightPalm.position)*.5f)+P(0,.015f,.108f);
+        if(s.holdingTowel&&carriedTowel){
+            carriedTowel.localPosition=center+Vector3.up*.028f;
+            return;
+        }
+        PoseStack(center);
     }
     float Done(int j){
         if(job==j)return Mathf.Clamp01(elapsed);
-        if(staffJob==j)return Mathf.Clamp01(staffTime/(s.rank[3]>1?.85f:1.15f));
-        if(palmJob==j)return Mathf.Clamp01(palmTime/(s.rank[PalmStaff]>1?.85f:1.15f));
+        if(staffJob==j)return Mathf.Clamp01(staffTime/CleanerStats(s.rank[3]).seconds);
+        if(j>=27&&wingJob[j/9-3]==j)return Clamp01(wingTime[j/9-3]/CleanerStats(s.rank[WC(j/9)-1]).seconds);
+        if(coralJob==j)return Mathf.Clamp01(coralTime/CleanerStats(s.rank[CoralStaff]).seconds);
+        if(palmJob==j)return Mathf.Clamp01(palmTime/CleanerStats(s.rank[PalmStaff]).seconds);
         return 0;
     }
     void DirtVisual(int i){

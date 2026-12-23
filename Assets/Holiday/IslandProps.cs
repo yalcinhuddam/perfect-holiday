@@ -82,37 +82,35 @@ public sealed partial class SunnyBeach {
     }
     void Landscape(Transform root,bool east){
         var f=new Forms();
-        // Continue the existing path up to the cashier, keeping the counter bay clear.
-        int firstStone=east?0:CeilToInt((CounterZ+2.2f+2.3f)/1.19f);
-        for(int i=firstStone;i<7;i++){
-            f.Block(P(.06f*Sin(i*3),.01f,-2.3f+i*1.19f),P(1.32f+.12f*Cos(i*4),.075f,.69f),
+        var contacts=new Contacts();
+        // Continue the same stone spacing across both local beach origins.
+        // Add the shore-edge stone only once the next strip of sand exists.
+        const int join=11;
+        float originZ=east?Span:0;
+        for(int i=east?join:-3;i<(east?join+12:join);i++){
+            float z=ZoneStart+.68f+i*1.22f-originZ;
+            f.Block(P(.06f*Sin(i*3),.01f,z),P(1.32f+.12f*Cos(i*4),.075f,.69f),
                     "ffe9bf",.32f,Rot(0,7*Sin(i*2)),edge:.035f);
+            contacts.Add(P(.088f,.017f,z-.07f),1.861f,1.094f);
         }
-        // Keep the channel between the two beaches clear.
-        CoconutPalm(root,east?6.4f:-6.4f,-8.53f,2.92f);
+        if(!east){
+            CoconutPalm(root,-9.04f,4.92f,3.55f);
+            CoconutPalm(root,9.02f,4.92f,3.55f);
+            CoconutPalm(root,-16.83f,-4.95f,3.1f);
+            CoconutPalm(root,17.28f,-4.98f,3.1f);
+        }
+        var rings=new Forms();
         for(int s=-1;s<=1;s+=2){
-            CoconutPalm(root,s*5.55f,8.84f,4.28f);
-            Star(f,P(s*3.1f,.066f,-8.01f+s*.53f),s*1.7f);
-            Star(f,P(s*5.95f,.066f,2.87f),s*.45f);
-            if(s<0)Star(f,P(-2.63f,.066f,5.41f),s*.35f);
-            Shell(f,P(s*2.55f,.095f,-9.28f),.56f,Rot(-83,s*32));
+            CoconutPalm(root,s*10.38f,14.48f,3.65f);
+            Star(f,P(s*4.45f,.066f,12.92f+s*.42f),s*1.7f);
+            Star(f,P(s*9.61f,.066f,8.11f),s*.45f);
+            if(!east)Star(f,P(s*5.91f,.066f,-5.46f),s*.35f);
+            Shell(f,P(s*5.11f,.095f,15.52f),.56f,Rot(-83,s*32));
+            rings.Ring(P(s*13.64f,-.29f,11.2f),.5f,.165f,Coral,Rot(5,31),Cream);
         }
         Finish(f,Node(root,"Path and shells",Vector3.zero));
-        var contacts=new Contacts();
-        for(int i=firstStone;i<7;i++)contacts.Add(P(.088f,.017f,-2.37f+i*1.19f),1.861f,1.094f);
         contacts.Build(this,root);
-        var rings=new Forms();
-        for(int side=-1;side<=1;side+=2){
-            if(east)rings.Ring(P(side*3.8f,-.29f,-10.98f),.54f,.155f,Coral,Rot(4,12),Ice);
-            if(side>0)continue;
-            rings.Ring(P(east?9.8f:-9.8f,-.29f,3.7f),.5f,.165f,Coral,Rot(5,31),Cream);
-        }
-        Finish(rings,Node(tide,"Rescue rings",P(east?Span:0,0,0)));
-    }
-    static void Bollard(Forms f,float x,float z){
-        f.Disc(x,.28f,z,.133f,.87f,"bb7035",12,Grain);
-        f.Disc(x,.708f,z,.143f,.1f,Cream,16);
-        for(int j=0;j<2;j++)f.Ring(P(x,.36f+j*.078f,z),.139f,.043f,"ffdb91",Rot(0,0,5),count:12);
+        Finish(rings,Node(tide,"Rescue rings",V(Offset(east?1:0))));
     }
     void PlotStakes(Transform r){
         var f=new Forms();

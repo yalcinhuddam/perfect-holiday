@@ -220,11 +220,6 @@ def foundation(w,d):
         r=.002+.022*sin(pi*k/40)**.62
         rows.append([(x,-d*.5+.006+r*cos(a),z+r*sin(a)) for a in (j*tau/8 for j in range(8))])
     grid('Sea foam inlay',rows,cream,cap=True)
-def badge(x,y,z):
-    axis=(0,-1,0)
-    lathe('Gold rim',(x,y,z),[(-.032,.188),(.006,.212),(.021,.209),(.03,.199),(.03,.182)],gold,32,axis)
-    lathe('Coral enamel',(x,y,z),[(.021,.185),(.032,.19),(.041,.169)],'ff6042',32,axis)
-    shell((x,y-.063,z-.129),.265,pearl)
 def flower(x,y,z,sign):
     p=V((x,y,z))
     for k in range(7):
@@ -268,89 +263,58 @@ def pictogram(x,y,z,female,scale):
         stroke((sign*.04,.079),(sign*(.066 if female else .1),.068),.028)
 def panel(x,y,index):
     sign=-1
-    arch('Door | inset',x,y,.298,1.017,1.583,.074,.29,biscuit)
-    arch('Door | maple face',x,y+sign*.032,.303,.961,1.55,.046,.27,'ffe7bc')
+    arch('Door | inset',x,y,.298,1.017,2.376,.074,.15,biscuit)
+    arch('Door | maple face',x,y+sign*.032,.303,.961,2.339,.046,.13,'ffe7bc')
     for i in (-1.5,-.5,.5,1.5):
         xx=i*.191
-        h=1.53-(.061 if abs(i)==1.5 else 0)
+        h=2.318-(.012 if abs(i)==1.5 else 0)
         slab('Door | bead',x+xx,y+sign*.055,.316+h/2,.009,.009,h,'f6cf94',.004)
     for i in [-1,1]:
-        tube('Hinge trim',[(x+i*.469,y+sign*.051,.323),(x+i*.469,y+sign*.051,1.56)],.012,ivory)
-    ball('Brass knob',(x+.348,y+sign*.097,1.017),(.072,.064,.072),gold,s=16,t=9)
+        tube('Hinge trim',[(x+i*.469,y+sign*.051,.323),(x+i*.469,y+sign*.051,2.483)],.012,ivory)
+    ball('Brass knob',(x+.348,y+sign*.097,1.356),(.072,.064,.072),gold,s=16,t=9)
     if index==2:
-        pictogram(x-.146,y+sign*.074,1.352,False,.87)
-        pictogram(x+.146,y+sign*.074,1.352,True,.87)
-    else:pictogram(x,y+sign*.074,1.352,index==1,1.)
+        pictogram(x-.146,y+sign*.074,1.808,False,.87)
+        pictogram(x+.146,y+sign*.074,1.808,True,.87)
+    else:pictogram(x,y+sign*.074,1.808,index==1,1.)
+    shell((x,y-.089,2.268),.248,pearl)
+
+# Clear span above the entry. The light is mounted on the latch post,
+# outside the walking lane and independent of the rotating door.
+ceiling=2.79
+post_x=.606
+light_z=2.028
 def roof(x,index):
     tint=red if index==1 else aqua
     shade='da3629' if index==1 else jade
-    rise=.53
-    # Filled gable inside the two overhanging roof slopes.
-    for j in range(15):
-        h=.56-abs(j-7)*.068
-        slab('Gable | board',x+(j-7)*.091,-.362,2.176+h*.5,.091,.536,h,aqua if j%2 else jade,.008)
-        # Arched clearance under the guest side gable.
-        cut=.226*max(0,1-((j-7)/5.4)**2)
-        slab('Rear gable',x+(j-7)*.091,.271,2.121+(h+cut)*.5,.091,.72,h+.055-cut,jade,.008)
-    slab('Lintel',x,-.412,2.177,1.448,.616,.11,ivory,.036)
-    for sign in [-1,1]:
-        angle=sign*math.atan2(rise,.725)
-        q=Euler((0,angle,0)).to_quaternion()
-        center=V((x+sign*.3625,0,2.493))
-        box('Roof | lining',center,(.906,1.497,.127),shade,.043,.023,3,(0,angle,0))
-        for i in range(4):
-            v=center+q@V((sign*(i-1.5)*.223,0,.066))
-            box('Roof | curved tile',v,(.232,1.472,.109),tint,.042,.038,3,(0,angle,0))
-        for j in (-1,1):
-            v=center+V((0,(.768+.006*sign)*j,0))
-            box('Roof | ivory fascia',v,(.991,.125,.181),ivory,.079,.027,4,(pi/2,angle,0))
-    lathe('Maple ridge',(x,-.877,2.775),[(0,.077),(.021,.096),(.061,.098),(.082,.089),(1.61,.089),(1.63,.098),(1.672,.098),(1.692,.081)],honey,24,(0,1,0))
-    ball('Ridge button',(x,-.873,2.77),(.085,.03,.085),honey,s=16,t=8)
-    badge(x,-.747,2.40)
+    slab('Ivory fascia',x,-.03,ceiling+.045,1.45,1.485,.09,ivory,.074,.025)
+    slab('Roof | seam',x,-.03,ceiling+.099,1.446,1.473,.043,shade,.068,.012)
+    for k in range(7):
+        slab('Roof | rounded panel',x+(k-3)*.205,-.03,ceiling+.129,.204,1.47,.076,tint,.041,.024)
+
 def build_wc():
     model('Restrooms',1.305)
     foundation(4.454,1.81)
-    # The hinged entrance faces the beach walkway, on the negative Y side.
+    # Flush sill: keep the top of the inlay level with the timber deck.
     for i in range(3):
         x=(i-1)*1.45
-        slab('Inner wall',x,.58,1.22,1.431,.126,1.92,jade)
+        slab('Inner wall',x,.58,(ceiling+.29)*.5,1.431,.126,ceiling-.29,jade)
         for side in (-1,1):
-            slab('Stall divider',x+.63*side,.009,1.092,.185,1.242,2.154,aqua)
-            slab('Door jamb',x+.543*side,-.488,1.09,.087,.125,2.17,jade,.018)
-            post(x+.606*side,-.641,.29,2.123,.102,(.707,2.046))
-        slab('Step',x,-.752,.334,.875,.273,.119,honey,.043)
-        plate('Lamp | brass frame',x,-.661,1.997,.472,.14,.069,gold,.068,.016)
-        plate('Lamp | recessed gasket',x,-.698,1.997,.427,.109,.026,'493411',.053)
+            slab('Stall divider',x+.63*side,.009,ceiling*.5,.185,1.242,ceiling,aqua)
+            slab('Door jamb',x+.543*side,-.488,ceiling*.5,.087,.125,ceiling,jade,.018)
+            post(x+post_x*side,-.641,.29,ceiling,.102,(.707,ceiling-.09))
+        slab('Sill',x,-.752,.283,.875,.273,.026,honey,.043,.008)
+        plate('Lamp | brass frame',x+post_x,-.745,light_z,.207,.325,.067,gold,.096,.016)
+        plate('Lamp | recessed gasket',x+post_x,-.782,light_z,.171,.289,.021,'493411',.082)
         roof(x,i)
     for side in [-1,1]:flower(1.965*side,-.732,.292,side)
     for i in range(3):
         x=(i-1)*1.45
         part('Door'+str(i),(x-.517,-.616,0))
         panel(x,-.616,i)
-        part('Lamp'+str(i),(x,-.715,1.997))
-        for s,c,b in [(-1,'28ed69','a5ff98'),(1,'ff2926','ff8662')]:
-            plate('Status | lens',x,-.715+s*.011,1.997,.399,.087,.022,c,.043,.01)
-            plate('Status | light',x,-.715+s*.022,2.002,.338,.041,.009,b,.02,.004)
-        if i==1:anchor.rotation_euler.z=pi
-    # Leave headroom above the raised threshold for the full-height Holiday rigs.
-    # Extend panels and posts, keeping hardware, signs and roof tiles rigid.
-    extra=.80
-    for name,objects in groups[variant].items():
-        if name.startswith("Lamp"):
-            objects[0][0].parent.location.z+=extra
-            continue
-        for obj,_ in objects:
-            if obj.name.startswith(('Door |','Hinge trim','Inner wall','Stall divider','Door jamb','Reeded sea-green post')):
-                for v in obj.data.vertices:
-                    v.co.z+=extra*max(0,min(1,(v.co.z-.42)/1.13))
-            else:
-                z=sum(v.co.z for v in obj.data.vertices)/len(obj.data.vertices)
-                if name.startswith('Door'):
-                    shift=extra*(.44 if obj.name.startswith('Brass knob') else .65)
-                elif z>1.6:shift=extra
-                else:continue
-                for v in obj.data.vertices:v.co.z+=shift
-            obj.data.update()
+        part('Lamp'+str(i),(x+post_x,-.811,light_z))
+        for side,c,b in [(-1,'28ed69','a5ff98'),(1,'ff2926','ff8662')]:
+            plate('Status | lens',x+post_x,-.811+side*.011,light_z,.139,.251,.022,c,.067,.009)
+            plate('Status | light',x+post_x,-.811+side*.022,light_z+.033,.093,.144,.009,b,.043,.004)
 build_wc()
 
 def canopy():

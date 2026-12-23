@@ -149,6 +149,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotelPlay.SunnyBeach
   cast: {fileID: 11400000, guid: 838715dc5dcf14d3b9e877de65494435, type: 2}
+  walletGemIcon: {fileID: 2800000, guid: 277cd2bded9c2d2458f8f0f82c732e46, type: 3}
+  tokenIcon: {fileID: 2800000, guid: 7144c4a65d7dd364182d70925ee1e6e5, type: 3}
+  festivalTicketIcon: {fileID: 2800000, guid: 9322fbc2b144e1f499293bf37c187bbc, type: 3}
+  festivalEnergyIcon: {fileID: 2800000, guid: d0d84c7416bbb9143877a3aa20f3cace, type: 3}
   beachShader: {fileID: 4800000, guid: 4f2a71a7f6b9446219df0512456aa192, type: 3}
   palm: {fileID: 1709254077376921, guid: 5fea51541c30ad44197ac7a7d1a613ba, type: 3}
   bartender: {fileID: 2688401308014367979, guid: a7ff90a55219e4d5080c4fe21d871d82, type: 3}

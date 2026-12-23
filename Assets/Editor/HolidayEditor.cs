@@ -38,6 +38,12 @@ public static class HolidayEditor {
         beach.vipGuest=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Holiday/BeachGuests/Valentina.prefab");
         beach.vipChime=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/AudioClip/appear_vip_guest.ogg");
         beach.cast=Resources.Load<HotelCast>("HotelCast");
+        const string currency="Assets/Textures/UI/CommonElements/Currencies/CurrencyStandardized/";
+        beach.walletGemIcon=AssetDatabase.LoadAssetAtPath<Texture2D>(currency+"CommonGem.png");
+        beach.tokenIcon=AssetDatabase.LoadAssetAtPath<Texture2D>(currency+"CommonToken.png");
+        beach.festivalTicketIcon=AssetDatabase.LoadAssetAtPath<Texture2D>(currency+"CommonTicket.png");
+        beach.festivalEnergyIcon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/CLN_ChargeBolt_01_v01.png");
+        if(!beach.walletGemIcon||!beach.tokenIcon||!beach.festivalTicketIcon||!beach.festivalEnergyIcon)throw new System.Exception("Missing wallet icons");
         beach.beachShader=Shader.Find("Holiday/Sun");
         beach.palm=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Hotel/Hotel2/Decor/Environment/MESH_Hotel2DecorEnvironmentPalm1.prefab");
         beach.bartender=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Holiday/Rio.prefab");

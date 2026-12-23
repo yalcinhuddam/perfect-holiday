@@ -4,8 +4,8 @@ using static UnityEngine.Mathf;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     // One booking per bar. Alternate the two stools independently at each site.
-    readonly BarVisit[] serviceAt=new BarVisit[6];
-    readonly Transform[] juiceStreams=new Transform[6];
+    readonly BarVisit[] serviceAt=new BarVisit[PlotCount];
+    readonly Transform[] juiceStreams=new Transform[PlotCount];
     float ApproachOffset(int i)=>Bar(i)?(s.lastRight[i]?-.356f:.356f):0;
 
     Transform JuiceStream(int i){

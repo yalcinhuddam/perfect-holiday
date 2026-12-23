@@ -9,8 +9,8 @@ public sealed partial class SunnyBeach {
         f.Ball(p+P(-.094f,.407f,0),P(.103f,.098f,.034f),Sun);
     }
     GameObject barCollection;
-    readonly Vector3[] blenderHomes=new Vector3[6];
-    readonly Transform[] blenders=new Transform[6];
+    readonly Vector3[] blenderHomes=new Vector3[PlotCount];
+    readonly Transform[] blenders=new Transform[PlotCount];
     Transform BarModel(int tier,int style){
         if(!barCollection)barCollection=Resources.Load<GameObject>("SunnyBars");
         return barCollection.transform.Find(DesignId(tier,style));

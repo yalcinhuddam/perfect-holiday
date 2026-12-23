@@ -4,22 +4,25 @@ using static UnityEngine.Mathf;
 namespace HotelPlay {
 public sealed partial class SunnyBeach {
     const int DeskPile=3, WestWcPile=4, EastWcPile=8;
-    static int TipPile(int plot)=>plot<3?plot:plot+2;
-    readonly CashDisplay[] piles=new CashDisplay[VipPile+VipSpots.Length];
+    static int CoralTips=>VipPile+VipSpots.Length;
+    static int CoralWcPile=>CoralTips+3;
+    static int RecyclePile=>CoralTips+4;
+    static int WingCash(int z)=>RecyclePile+4*(z-2);
+    static int TipPile(int plot)=>plot>=9?WingCash(plot/3)-3+plot%3:plot<3?plot:plot<6?plot+2:CoralTips+plot-6;
+    readonly CashDisplay[] piles=new CashDisplay[WingCash(6)+1];
     Transform cashKit;
 
     // Keep the desk pile on its pickup target. Offset tips and WC revenue clear of the decks.
     void Revenue(Transform root,int index,Vector2 point){
         if(!cashKit)cashKit=Resources.Load<GameObject>("BeachCash").transform.Find("Level1");
-        bool wc=index==WestWcPile||index==EastWcPile;
+        bool wc=index==WestWcPile||index==EastWcPile||index==CoralWcPile||index==RecyclePile||index>RecyclePile&&(index-RecyclePile)%4==0;
         bool tip=index!=DeskPile&&!wc;
         var anchor=Node(root,tip?"Gratuity":"Takings",V(point));
-        if(wc)anchor.localPosition+=new Vector3(.105f,0,-1.09f);
-        else if(tip){
-            int plot=index<3?index:index-2;
-            // Keep the bundles between the bar and lounger cleaning circles.
-            anchor.localPosition+=Bar(plot)?new Vector3(-.49f,0,0):
-                new Vector3(plot==0||plot==3?.455f:-.455f,0,-.82f);
+        // Keep the collection trigger at the room tip anchor. Draw bills
+        // just beyond the cushion or stool so they remain visible on all tiers.
+        if(tip){
+            int plot=index>RecyclePile?9+(index-RecyclePile-1)/4*3+(index-RecyclePile-1)%4:index<3?index:index<CoralTips?index-2:6+index-CoralTips;
+            anchor.localPosition+=V(DisplayTip(plot)-Tip(plot));
         }
         piles[index]=new CashDisplay(this,anchor,cashKit,tip,index);
     }
@@ -34,7 +37,7 @@ public sealed partial class SunnyBeach {
     }
     readonly System.Collections.Generic.List<FlyingBill> billPool=new();
     int airborne, burstIndex, unsettledCash, lastBalance;
-    int ShownCash=>Max(0,s.cash-unsettledCash);
+    int ShownCash=>PayoutBalance(s.cash-unsettledCash-(treasureFlight>.32f?treasureQuote:0),flightCash);
 
     FlyingBill GetBill(){
         if(airborne==billPool.Count){
@@ -138,7 +141,7 @@ public sealed partial class SunnyBeach {
             anchor=root;phase=index*1.71f;
             // Tips keep their own denomination and use the same banknotes as desk revenue.
             amountPerBundle=isTip?2:10;
-            bool wc=index==WestWcPile||index==EastWcPile;
+            bool wc=index==WestWcPile||index==EastWcPile||index==CoralWcPile||index==RecyclePile||index>RecyclePile&&(index-RecyclePile)%4==0;
             float size=isTip?.66f:wc?.63f:.8f;
             pitch=.56f*size+.035f;
             depth=.954f*size+.059f;
